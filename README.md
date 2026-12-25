@@ -203,3 +203,39 @@ Batasan yang perlu diketahui:
 - Foto placeholder wajah scanner: Unsplash (lisensi Unsplash) — `photo-1580489944761-15a19d654956`.
 - Ilustrasi latar (silk, oat, jar) dibuat khusus sebagai SVG di proyek ini.
 - Font: Cormorant Garamond & DM Sans (SIL Open Font License), di-host lokal.
+
+---
+
+## 10. Deployment ke Vercel
+
+Aplikasi ini **PHP + SQLite**, bukan proyek Node/Next.js, sehingga tidak memerlukan `package.json` atau build step frontend. Agar Vercel menjalankan PHP (bukan mengunduh file `.php`), konfigurasi berikut sudah ditambahkan:
+
+| File | Fungsi |
+|------|--------|
+| `vercel.json` | Framework `null`, Build Command kosong, Output Directory `public`, dua function PHP (`api/app.php`, `api/api.php`) dengan runtime `vercel-php@0.9.0`, dan rewrite `/`, `/index.php`, `/api.php`. |
+| `.vercelignore` | Mengecualikan `public/index.php` dan `public/api.php` dari output statis Vercel supaya file PHP lokal tidak pernah disajikan sebagai download. |
+| `api/app.php` | Function Vercel untuk halaman aplikasi (`/` dan `/index.php`). |
+| `api/api.php` | Function Vercel untuk seluruh request API (`/api.php?action=...`). |
+| `api/php.ini` | Override runtime: `display_errors=Off`, memory 512M, upload 10M, session `/tmp`. |
+| `app/render_app.php`, `app/api_controller.php` | Kode bersama yang dipakai front controller lokal (`public/*.php`) dan function Vercel (`api/*.php`). |
+| `app/bootstrap.php` | Pada Vercel (`VERCEL=1`) atau storage read-only, database demo + upload privat disalin ke `/tmp/aveeno-storage` agar SQLite, session, dan foto tetap berfungsi selama instance hidup. |
+
+### Setting Vercel yang benar
+- **Framework Preset:** Other (biarkan `vercel.json` yang menentukan; jika dashboard memaksa, pilih **Other**)
+- **Root Directory:** `.` (root repo)
+- **Build Command:** kosong / biarkan default (tidak ada build step)
+- **Output Directory:** `public`
+- **Install Command:** default / kosong (tidak ada dependency Node)
+- **Environment Variables (opsional):** `AVEENO_AI_API_KEY`, `AVEENO_AI_BASE_URL`, `AVEENO_AI_MODEL` untuk model vision eksternal.
+
+### Mengapa sebelumnya file terunduh?
+Repo belum memiliki `vercel.json` dan runtime PHP. Vercel memperlakukan repo sebagai situs statis biasa dan menyajikan `public/index.php` sebagai file mentah, sehingga browser mengunduhnya. Sekarang `/` di-rewrite ke function `api/app.php` yang dieksekusi runtime PHP dan mengembalikan `text/html`; aset `/assets/*` tetap disajikan statis dari folder `public`.
+
+### Catatan penting penyimpanan serverless
+Di Vercel, filesystem function **read-only kecuali `/tmp`** dan `/tmp` bersifat **sementara** (reset saat instance dingin/baru). Database SQLite, akun yang baru dibuat, foto analisis, dan rutinitas tersimpan akan kembali ke data demo awal saat cold start. Untuk demo/portofolio alur ini sudah berfungsi; untuk produksi dengan data permanen, pindahkan SQLite ke database eksternal (mis. Turso/libSQL) dan foto ke object storage (mis. Vercel Blob/S3). Skema database lokal tidak diubah.
+
+### Langkah push & redeploy
+1. Commit dan push perubahan (`vercel.json`, `.vercelignore`, `api/`, `app/`, pembaruan `public/index.php` & `public/api.php`, `.gitignore`).
+2. Buka dashboard Vercel → project → **Settings → Build & Development Settings** → pastikan **Build Command** dikosongkan, **Output Directory** = `public`, **Framework Preset** = Other.
+3. Buka tab **Deployments** → deployment terbaru → **Redeploy** (atau push ke `main` akan otomatis memicu deployment baru).
+4. Buka URL Vercel; halaman login aplikasi harus tampil sebagai HTML, bukan file yang terunduh.

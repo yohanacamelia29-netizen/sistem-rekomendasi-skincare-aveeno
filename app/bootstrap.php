@@ -3,7 +3,12 @@ declare(strict_types=1);
 
 define('APP_ROOT', dirname(__DIR__));
 define('APP_DIR', __DIR__);
-define('STORAGE_DIR', APP_ROOT . DIRECTORY_SEPARATOR . 'storage');
+define('BUNDLED_STORAGE_DIR', APP_ROOT . DIRECTORY_SEPARATOR . 'storage');
+// On Vercel (or any read-only deployment) the bundled storage is copied to /tmp once per
+// function instance so SQLite, sessions and uploaded photos keep working during that instance.
+$aveenoServerless = (getenv('VERCEL') === '1' || getenv('VERCEL_ENV') !== false || !is_writable(BUNDLED_STORAGE_DIR));
+define('AVEENO_SERVERLESS', $aveenoServerless);
+define('STORAGE_DIR', $aveenoServerless ? rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'aveeno-storage' : BUNDLED_STORAGE_DIR);
 define('DB_PATH', STORAGE_DIR . DIRECTORY_SEPARATOR . 'aveeno.sqlite');
 define('UPLOAD_DIR', STORAGE_DIR . DIRECTORY_SEPARATOR . 'private' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'analyses');
 define('PUBLIC_DIR', APP_ROOT . DIRECTORY_SEPARATOR . 'public');
@@ -13,6 +18,22 @@ if (!is_dir(STORAGE_DIR)) {
 }
 if (!is_dir(UPLOAD_DIR)) {
     @mkdir(UPLOAD_DIR, 0775, true);
+}
+if ($aveenoServerless) {
+    // Seed the writable /tmp copy with the bundled demo database and private uploads.
+    if (!is_file(DB_PATH) && is_file(BUNDLED_STORAGE_DIR . DIRECTORY_SEPARATOR . 'aveeno.sqlite')) {
+        if (!@copy(BUNDLED_STORAGE_DIR . DIRECTORY_SEPARATOR . 'aveeno.sqlite', DB_PATH)) {
+            error_log('Aveeno: could not seed the temporary SQLite database.');
+        }
+    }
+    $bundledUploads = BUNDLED_STORAGE_DIR . DIRECTORY_SEPARATOR . 'private' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'analyses';
+    if (is_dir($bundledUploads)) {
+        foreach ((array) glob($bundledUploads . DIRECTORY_SEPARATOR . '*') as $bundledFile) {
+            if (is_file($bundledFile) && !is_file(UPLOAD_DIR . DIRECTORY_SEPARATOR . basename($bundledFile))) {
+                @copy($bundledFile, UPLOAD_DIR . DIRECTORY_SEPARATOR . basename($bundledFile));
+            }
+        }
+    }
 }
 
 require_once APP_DIR . '/Database.php';
@@ -237,6 +258,17 @@ function sensitivity_label(string $key, ?string $lang = null): string
 function clamp_num($value, $min, $max)
 {
     return max($min, min($max, $value));
+}
+
+/**
+ * imagedestroy() is deprecated as of PHP 8.5 (and a no-op since PHP 8.0);
+ * only call it on older runtimes so the Vercel PHP 8.5 logs stay clean.
+ */
+function aveeno_free_image($image): void
+{
+    if ($image && PHP_VERSION_ID < 80500) {
+        imagedestroy($image);
+    }
 }
 
 function valid_concern(string $c): bool

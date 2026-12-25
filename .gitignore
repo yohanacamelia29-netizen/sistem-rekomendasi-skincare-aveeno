@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Vercel local project link / build cache
+.vercel/
+
 # Environment files
 .env
 .env.*

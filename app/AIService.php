@@ -102,7 +102,9 @@ class AIService
         $response = curl_exec($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $curlError = curl_error($ch);
-        curl_close($ch);
+        if (PHP_VERSION_ID < 80500) {
+            curl_close($ch);
+        }
 
         if ($response === false || $status < 200 || $status >= 300) {
             error_log('Aveeno AI provider unavailable: HTTP ' . $status . ' ' . $curlError);
@@ -194,11 +196,11 @@ class AIService
         $nh = max(1, (int) round($h * $scale));
         $dst = imagecreatetruecolor($nw, $nh);
         imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
-        imagedestroy($src);
+        aveeno_free_image($src);
         ob_start();
         imagejpeg($dst, null, 82);
         $jpeg = (string) ob_get_clean();
-        imagedestroy($dst);
+        aveeno_free_image($dst);
         return 'data:image/jpeg;base64,' . base64_encode($jpeg);
     }
 }

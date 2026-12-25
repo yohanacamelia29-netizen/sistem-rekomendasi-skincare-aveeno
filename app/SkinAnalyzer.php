@@ -36,7 +36,7 @@ class SkinAnalyzer
         $nh = max(1, (int) round($h * $scale));
         $im = imagecreatetruecolor($nw, $nh);
         imagecopyresampled($im, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
-        imagedestroy($src);
+        aveeno_free_image($src);
 
         // Face guide ROI — the camera overlay tells the user to centre their face here.
         $rx0 = (int) floor($nw * 0.27);
@@ -103,7 +103,7 @@ class SkinAnalyzer
             $lum[$y - $ry0] = $rowL;
             $mask[$y - $ry0] = $rowM;
         }
-        imagedestroy($im);
+        aveeno_free_image($im);
 
         $roiTotal = $rw * $rh;
         if ($n < 600 || $n < $roiTotal * 0.12) {

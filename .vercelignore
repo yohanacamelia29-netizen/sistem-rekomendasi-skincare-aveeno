@@ -1,0 +1,12 @@
+# Local PHP front controllers are replaced on Vercel by the functions in /api.
+# Excluding them from the static output prevents index.php/api.php from being downloaded as raw files.
+public/index.php
+public/api.php
+
+# Local launchers are not part of the deployed site.
+start.bat
+start.ps1
+
+# Local tooling / logs
+*.log
+_*
