@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Private configuration / AI API keys (use storage/ai_config.example.json as template)
+storage/ai_config.json
+.env.local
+
+# Local scratch files and logs
+_*
+*.log
