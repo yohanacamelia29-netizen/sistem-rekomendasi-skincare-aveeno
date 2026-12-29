@@ -470,6 +470,8 @@
     const sub = isRegister
       ? 'Save your skin profile, analysis results and routines in one private place.'
       : 'Log in to pick up your skin journey where you left it.';
+    let rememberedEmail = '';
+    try { rememberedEmail = localStorage.getItem('aveeno_last_email') || ''; } catch (err) { rememberedEmail = ''; }
     openSheet(`
       <div class="sheet auth-sheet" role="dialog" aria-modal="true" aria-label="${e(title)}">
         <div class="sheet-handle"></div>
@@ -481,7 +483,7 @@
           ${oauthNotice}
           ${isRegister ? `<div class="notice notice--soft">${ico('info')}<p>${emailHint}</p></div>` : ''}
           <form data-form="auth" data-mode="${isRegister ? 'register' : 'login'}" novalidate>
-            <div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="190"></div>
+            <div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="190" value="${e(rememberedEmail)}"></div>
             <div class="field"><label for="auth-password">Password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="${isRegister ? 'At least 4 characters' : 'Your password'}" maxlength="72"></div>
             <div class="form-error" data-form-error role="alert"></div>
             <button class="btn btn-olive btn-block" type="submit"><span class="btn-label">${isRegister ? 'Create Account' : 'Log In'}</span>${ico('arrowRight')}</button>
@@ -517,6 +519,7 @@
     try {
       const res = await api(mode === 'register' ? 'register' : 'login', payload, 'POST', { allow401: true });
       const isNewUser = !!(res.profile && res.profile.is_new);
+      try { localStorage.setItem('aveeno_last_email', payload.email); } catch (saveErr) { /* storage unavailable */ }
       applySession(res);
       closeSheet(true);
       ui.notificationsRead = false;

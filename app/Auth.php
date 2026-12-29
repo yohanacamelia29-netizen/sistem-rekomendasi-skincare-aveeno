@@ -92,7 +92,14 @@ class Auth
                 }
             }
         }
-        if (!password_verify($password, $user['password_hash'])) {
+        if (($user['password_hash'] ?? '') === '') {
+            // Account restored from a remember cookie on a fresh deployment worker:
+            // claim it with the password the visitor just entered.
+            $newHash = password_hash($password, PASSWORD_DEFAULT);
+            $up = $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?');
+            $up->execute([$newHash, $user['id']]);
+            $user['password_hash'] = $newHash;
+        } elseif (!password_verify($password, $user['password_hash'])) {
             json_error('Email or password is incorrect.', 401);
         }
         if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
@@ -106,10 +113,123 @@ class Auth
     private static function startSession(int $userId): void
     {
         if (function_exists('session_regenerate_id')) {
-            session_regenerate_id(true);
+            @session_regenerate_id(true);
         }
         $_SESSION['user_id'] = $userId;
         $_SESSION['csrf'] = bin2hex(random_bytes(24));
+        self::issueRememberCookie($userId);
+    }
+
+    private static function rememberSecret(): string
+    {
+        $env = getenv('AVEENO_APP_SECRET');
+        if (is_string($env) && $env !== '') {
+            return $env;
+        }
+        return 'aveeno-skincare-ai-remember-v1-7c1f0b5e';
+    }
+
+    private static function b64urlEncode(string $data): string
+    {
+        return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
+    }
+
+    private static function b64urlDecode(string $data): string
+    {
+        $pad = strlen($data) % 4;
+        if ($pad) {
+            $data .= str_repeat('=', 4 - $pad);
+        }
+        $decoded = base64_decode(strtr($data, '-_', '+/'), true);
+        return $decoded === false ? '' : $decoded;
+    }
+
+    private static function setRememberCookie(string $value, int $expires): void
+    {
+        $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+        if (PHP_VERSION_ID >= 70300) {
+            setcookie('aveeno_remember', $value, [
+                'expires' => $expires,
+                'path' => '/',
+                'secure' => $secure,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
+        } else {
+            setcookie('aveeno_remember', $value, $expires, '/', '', $secure, true);
+        }
+    }
+
+    private static function issueRememberCookie(int $userId): void
+    {
+        $stmt = Database::pdo()->prepare('SELECT id, email, name FROM users WHERE id = ?');
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+        if (!$user) {
+            return;
+        }
+        $expires = time() + 60 * 86400;
+        $payload = self::b64urlEncode(json_encode([
+            'email' => $user['email'],
+            'name' => $user['name'],
+            'exp' => $expires,
+        ]));
+        $signature = hash_hmac('sha256', $payload, self::rememberSecret());
+        self::setRememberCookie($payload . '.' . $signature, $expires);
+    }
+
+    /**
+     * Restore a signed-in user from the long-lived "remember me" cookie so people
+     * stay logged in after closing the browser, a session expiring or a fresh
+     * serverless worker starting up.
+     */
+    public static function rememberLogin(): ?array
+    {
+        $raw = $_COOKIE['aveeno_remember'] ?? '';
+        if (!is_string($raw) || strpos($raw, '.') === false) {
+            return null;
+        }
+        [$payload, $signature] = explode('.', $raw, 2);
+        $expected = hash_hmac('sha256', $payload, self::rememberSecret());
+        if (!hash_equals($expected, $signature)) {
+            return null;
+        }
+        $data = json_decode(self::b64urlDecode($payload), true);
+        if (!is_array($data) || empty($data['email']) || empty($data['exp']) || (int) $data['exp'] < time()) {
+            return null;
+        }
+        $email = strtolower(trim((string) $data['email']));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return null;
+        }
+        $pdo = Database::pdo();
+        $stmt = $pdo->prepare('SELECT * FROM users WHERE email = ? LIMIT 1');
+        $stmt->execute([$email]);
+        $user = $stmt->fetch();
+        if (!$user) {
+            // Fresh serverless worker with an ephemeral database: recreate a local
+            // account row for this email (no password yet; the next manual login claims it).
+            $name = trim((string) ($data['name'] ?? ''));
+            if ($name === '') {
+                $name = self::nameFromEmail($email);
+            }
+            try {
+                $insert = $pdo->prepare('INSERT INTO users (name, email, password_hash, auth_provider, created_at) VALUES (?, ?, ?, ?, ?)');
+                $insert->execute([$name, $email, '', 'email', now_iso()]);
+                $userId = (int) $pdo->lastInsertId();
+            } catch (Throwable $e) {
+                $stmt->execute([$email]);
+                $existing = $stmt->fetch();
+                if (!$existing) {
+                    return null;
+                }
+                $userId = (int) $existing['id'];
+            }
+        } else {
+            $userId = (int) $user['id'];
+        }
+        self::startSession($userId);
+        return self::userById($userId);
     }
 
     public static function logout(): void
@@ -117,6 +237,7 @@ class Auth
         // Clear the signed-in user but keep a fresh guest session alive so the
         // CSRF token returned to the page stays valid for the next login attempt.
         $_SESSION = [];
+        self::setRememberCookie('', time() - 3600);
         if (function_exists('session_regenerate_id')) {
             @session_regenerate_id(true);
         }

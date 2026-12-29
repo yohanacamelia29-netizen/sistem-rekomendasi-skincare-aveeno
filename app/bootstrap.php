@@ -49,16 +49,18 @@ date_default_timezone_set('UTC');
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
     $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    $sessionLifetime = 60 * 86400; // keep users signed in for 60 days
+    @ini_set('session.gc_maxlifetime', (string) $sessionLifetime);
     if (PHP_VERSION_ID >= 70300) {
         session_set_cookie_params([
-            'lifetime' => 0,
+            'lifetime' => $sessionLifetime,
             'path' => '/',
             'httponly' => true,
             'samesite' => 'Lax',
             'secure' => $secure,
         ]);
     } else {
-        session_set_cookie_params(0, '/', '', $secure, true);
+        session_set_cookie_params($sessionLifetime, '/', '', $secure, true);
     }
     session_name('aveeno_sid');
     session_start();
@@ -119,6 +121,10 @@ function read_json_body(): array
 
 function current_user(): ?array
 {
+    if (empty($_SESSION['user_id']) && !empty($_COOKIE['aveeno_remember'])) {
+        // Session expired or a new worker started: silently restore from the remember cookie.
+        Auth::rememberLogin();
+    }
     if (empty($_SESSION['user_id'])) {
         return null;
     }
