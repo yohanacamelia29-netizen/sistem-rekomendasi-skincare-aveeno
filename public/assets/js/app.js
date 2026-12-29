@@ -441,7 +441,7 @@
             <p class="auth-sub">${tHtml('authSub')}</p>
           </div>
           <div class="auth-actions">
-            <button class="btn btn-olive auth-btn" data-action="open-auth" data-mode="login">Log In</button>
+            <button class="btn btn-outline auth-btn" data-action="open-auth" data-mode="login">Log In</button>
             <button class="btn btn-outline auth-btn" data-action="open-auth" data-mode="register">Create Account</button>
             <div class="auth-divider"><span>or continue with</span></div>
             <div class="auth-socials">
@@ -1875,7 +1875,25 @@
 
     switch (action) {
       case 'close-sheet': closeSheet(); break;
-      case 'open-auth': openAuthSheet(target.dataset.mode || 'login'); break;
+      case 'open-auth': {
+        const mode = target.dataset.mode || 'login';
+        if (target.classList.contains('auth-btn') && !target.dataset.animating) {
+          // Play the green ink ripple on the Log In / Create Account button before the sheet slides up.
+          target.dataset.animating = '1';
+          target.classList.remove('is-pressed');
+          void target.offsetWidth;
+          target.classList.add('is-pressed');
+          setTimeout(() => {
+            target.classList.remove('is-pressed');
+            delete target.dataset.animating;
+          }, 800);
+          // Let the green ink wave fill the button first, then slide the sheet up.
+          setTimeout(() => openAuthSheet(mode), 430);
+        } else if (!target.classList.contains('auth-btn')) {
+          openAuthSheet(mode);
+        }
+        break;
+      }
       case 'switch-auth': openAuthSheet(target.dataset.mode || 'login'); break;
       case 'go':
       case 'nav': {
