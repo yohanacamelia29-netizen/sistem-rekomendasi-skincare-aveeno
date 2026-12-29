@@ -999,9 +999,29 @@ body { background: #f7ead8; }
   background: #f7ead8;
 }
 
-@media (min-width: 601px) {
-  .statusbar, .home-indicator, .dynamic-island { display: none !important; }
+/* Real devices already draw their own OS status bar and home indicator, so the
+   decorative in-page phone chrome from the mockup is hidden everywhere. */
+.statusbar, .home-indicator, .dynamic-island { display: none !important; }
 
+@media (max-width: 600px) {
+  /* phone layout: full-bleed, respecting notch and home-indicator safe areas */
+  .dash-top { top: calc(26px + env(safe-area-inset-top, 0px)); }
+  .recs-scroll { padding-top: calc(26px + env(safe-area-inset-top, 0px)); padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .result-scroll { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
+  .result-title { margin-top: 34px; }
+  .routine-scroll { padding-top: calc(24px + env(safe-area-inset-top, 0px)); }
+  .compat-scroll { padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
+  .analysis-head { margin-top: calc(24px + env(safe-area-inset-top, 0px)); }
+  .auth-content { padding-top: calc(84px + env(safe-area-inset-top, 0px)); padding-bottom: calc(17px + env(safe-area-inset-bottom, 0px)); }
+  .closing-content { padding-top: calc(96px + env(safe-area-inset-top, 0px)); }
+  .dash-scroll { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .bottom-nav { height: auto; min-height: 72px; padding: 9px 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 600px) and (max-height: 730px) {
+  .auth-content { padding-top: calc(58px + env(safe-area-inset-top, 0px)); }
+}
+
+@media (min-width: 601px) {
   /* full-viewport cream backdrops (no cropped phone-shaped SVG canvases) */
   .bg-cream, .bg-result, .bg-dash, .bg-analysis { display: none; }
   .screen-recs, .screen-compat, .screen-routine, .screen-result, .screen-dash {
