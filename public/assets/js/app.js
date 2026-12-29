@@ -300,8 +300,6 @@
   function bottomNav(active = 'home') {
     const items = [
       { key: 'home', label: 'Home', icon: active === 'home' ? 'homeFill' : 'home', route: 'home' },
-      { key: 'products', label: 'Products', icon: active === 'products' ? 'bagFill' : 'bag', route: 'recommendations' },
-      { key: 'routine', label: 'Routine', icon: 'calendar', route: 'routine' },
       { key: 'profile', label: 'Profile', icon: 'user', route: '__profile' },
     ];
     return `<nav class="bottom-nav" aria-label="Primary">

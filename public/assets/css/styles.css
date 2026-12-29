@@ -554,7 +554,7 @@ textarea.input { height: auto; min-height: 70px; padding: 12px 14px; resize: ver
 /* bottom nav */
 .bottom-nav {
   position: absolute; left: 0; right: 0; bottom: 0; height: 78px; z-index: 36;
-  display: grid; grid-template-columns: repeat(4, 1fr); align-items: start;
+  display: grid; grid-template-columns: repeat(2, 1fr); align-items: start;
   padding: 9px 10px 18px;
   background: linear-gradient(180deg, rgba(251, 243, 232, 0.82) 0%, rgba(248, 237, 222, 0.97) 100%);
   box-shadow: 0 -10px 26px rgba(77, 49, 27, 0.07);
