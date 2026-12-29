@@ -12,7 +12,7 @@
   // Portrait phone frame (9 : 19.5). On desktop the fixed 390 × 845 screen is
   // scaled uniformly to fit the window; on phones (<= 600px) the app is full-bleed.
   // ---------------------------------------------------------------------------
-  const PHONE_FRAME = { width: 390, height: 845, border: 9 };
+  const PHONE_FRAME = { width: 390, height: 845, border: 8 };
   function fitPhoneFrame() {
     if (!device) return;
     if (window.innerWidth <= 600) {
@@ -36,6 +36,8 @@
   const I18N = window.AVEENO_I18N || { languages: [{ code: 'en', label: 'English', native: 'English' }], locales: { en: 'en-US' }, templates: {}, ui: {} };
   const SUPPORTED_LANGS = ['en', 'id', 'es', 'fr'];
   const EN_TEMPLATES = {
+    authTagline: "Science-Backed Care\nfor Your Skin",
+    authSub: "AI Skincare Match\n& Routine Advisor",
     greeting: "Hello,\nBeautiful!",
     dashSub: "Let's find your perfect\nskincare solution together.",
     startAnalysisTitle: "Start Your\nSkin Analysis",
@@ -288,9 +290,9 @@
   </span>`;
 
   function statusBar(theme = 'dark', island = false) {
-    return `<div class="statusbar statusbar--${theme} ${island ? 'has-island' : ''}" aria-hidden="true">
+    // The reference design uses a clean modern status bar (9:41 + signal/wifi/battery) on every screen.
+    return `<div class="statusbar statusbar--${theme}" aria-hidden="true">
       <span class="status-time">9:41</span>
-      ${island ? '<span class="dynamic-island"></span>' : ''}
       ${statusIcons}
     </div>`;
   }
@@ -299,6 +301,7 @@
   function bottomNav(active = 'home') {
     const items = [
       { key: 'home', label: 'Home', icon: active === 'home' ? 'homeFill' : 'home', route: 'home' },
+      { key: 'products', label: 'Products', icon: active === 'products' ? 'bagFill' : 'bag', route: 'recommendations' },
       { key: 'routine', label: 'Routine', icon: 'calendar', route: 'routine' },
       { key: 'profile', label: 'Profile', icon: 'user', route: '__profile' },
     ];
@@ -435,11 +438,11 @@
         <div class="auth-content">
           <div class="auth-brand">
             <h1 class="brand-logo">Aveeno<sup>®</sup></h1>
-            <p class="auth-tagline">Science-Backed Care for Your Skin</p>
-            <p class="auth-sub">AI Skincare Match &amp; Routine Advisor</p>
+            <p class="auth-tagline">${tHtml('authTagline')}</p>
+            <p class="auth-sub">${tHtml('authSub')}</p>
           </div>
           <div class="auth-actions">
-            <button class="btn btn-espresso auth-btn" data-action="open-auth" data-mode="login">Log In</button>
+            <button class="btn btn-olive auth-btn" data-action="open-auth" data-mode="login">Log In</button>
             <button class="btn btn-outline auth-btn" data-action="open-auth" data-mode="register">Create Account</button>
             <div class="auth-divider"><span>or continue with</span></div>
             <div class="auth-socials">
@@ -1310,7 +1313,7 @@
             <div class="filter-row" role="tablist" aria-label="Filter products">
               ${filters.map(([key, label]) => `<button class="filter-chip ${filter === key ? 'is-active' : ''}" role="tab" aria-selected="${filter === key}" data-action="set-filter" data-filter="${key}">${label}</button>`).join('')}
             </div>
-            ${!catalog && hasRecs ? `<p class="match-count">${e(tf('matchCount', { n: state.recommendations.length }))}<button class="link-inline" data-action="toggle-catalog">browse all</button></p>` : ''}
+            ${!catalog && hasRecs ? `<p class="match-count" hidden>${e(tf('matchCount', { n: state.recommendations.length }))}<button class="link-inline" data-action="toggle-catalog">browse all</button></p>` : ''}
             <div class="product-list">${items.length ? cardHtml : empty}</div>
             <div class="recs-footer">${footer}</div>
             <div class="recs-bottom-space"></div>
@@ -1543,8 +1546,10 @@
               ${pairItems}
             </div>
             <div class="compat-status compat-status--${status} glass-card" role="status">
-              <div class="compat-badge-icon">${ico(iconName)}</div>
-              <h2>${e(comp.title || (status === 'compatible' ? 'Compatible!' : status === 'caution' ? 'Use With Caution' : 'Not Recommended'))}</h2>
+              <div class="compat-status-head">
+                <div class="compat-badge-icon">${ico(iconName)}</div>
+                <h2>${e(comp.title || (status === 'compatible' ? 'Compatible!' : status === 'caution' ? 'Use With Caution' : 'Not Recommended'))}</h2>
+              </div>
               <p>${e(comp.message)}</p>
             </div>
             <h3 class="why-title">Why?</h3>

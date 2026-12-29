@@ -14,6 +14,8 @@ return [
     'locales' => ['en' => 'en-US', 'id' => 'id-ID', 'es' => 'es-ES', 'fr' => 'fr-FR'],
     'templates' => [
         'id' => [
+            'authTagline' => "Perawatan Kulit\nBerbasis Sains",
+            'authSub' => "Penentu Kecocokan Skincare\n& Penasihat Rutinitas Berbasis AI",
             'greeting' => "Halo,\nCantik!",
             'dashSub' => "Mari temukan solusi\nskincare sempurna untukmu.",
             'startAnalysisTitle' => "Mulai\nAnalisis Kulitmu",
@@ -43,6 +45,8 @@ return [
             'noFilterProducts' => "Tidak ada produk {filter} di tampilan ini",
         ],
         'es' => [
+            'authTagline' => "Cuidado de la piel\nrespaldado por la ciencia",
+            'authSub' => "Asesor de rutina y compatibilidad\nskincare con IA",
             'greeting' => "¡Hola,\nBella!",
             'dashSub' => "Encontremos juntos tu\nsolución de cuidado perfecta.",
             'startAnalysisTitle' => "Inicia tu\nAnálisis de Piel",
@@ -72,6 +76,8 @@ return [
             'noFilterProducts' => "No hay productos de {filter} en esta vista",
         ],
         'fr' => [
+            'authTagline' => "Des soins pour votre peau\nfondés sur la science",
+            'authSub' => "Conseiller IA de routine\net de compatibilité skincare",
             'greeting' => "Bonjour,\nBelle !",
             'dashSub' => "Trouvons ensemble votre\nsolution de soin idéale.",
             'startAnalysisTitle' => "Lancez votre\nAnalyse de Peau",

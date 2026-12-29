@@ -136,9 +136,10 @@
   </g>
 
   <!-- golden oat sprigs on the right -->
-  <use href="#sprig" transform="translate(394 872) rotate(17) scale(1.36)" opacity="0.96"/>
-  <use href="#sprig" transform="translate(324 898) rotate(4) scale(1.26)" opacity="0.97"/>
-  <use href="#sprig" transform="translate(428 902) rotate(30) scale(1.04)" opacity="0.9"/>
+  <use href="#sprig" transform="translate(402 890) rotate(1) scale(1.95)" opacity="0.97"/>
+  <use href="#sprig" transform="translate(330 902) rotate(-8) scale(1.82)" opacity="0.97"/>
+  <use href="#sprig" transform="translate(424 892) rotate(13) scale(1.5)" opacity="0.9"/>
+  <use href="#sprig" transform="translate(288 906) rotate(-17) scale(1.32)" opacity="0.88"/>
 
   <!-- foreground shimmer -->
   <g fill="#fff8ea" opacity="0.8">
