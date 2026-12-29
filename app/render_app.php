@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/bootstrap.php';
-$v = '1.1.10';
+$v = '1.1.11';
 $i18nUi = require APP_DIR . '/i18n_ui.php';
 $uiByLang = ['id' => [], 'es' => [], 'fr' => []];
 foreach ($i18nUi['strings'] as $enKey => $translations) {

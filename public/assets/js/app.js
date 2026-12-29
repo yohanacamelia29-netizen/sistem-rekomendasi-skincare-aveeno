@@ -137,6 +137,7 @@
     lock: s('<rect x="5" y="10" width="14" height="10" rx="2.8"/><path d="M8.4 10V7.6a3.6 3.6 0 0 1 7.2 0V10"/><path d="M12 14v2.3"/>'),
     upload: s('<path d="M12 16.2V4.5M7.5 8.6 12 4.2l4.5 4.4"/><path d="M4.6 15.4v2.9A1.7 1.7 0 0 0 6.3 20h11.4a1.7 1.7 0 0 0 1.7-1.7v-2.9"/>'),
     trash: s('<path d="M4 7h16M9.5 7V4.8h5V7M6.4 7l.8 12.3h9.6L17.6 7M10 11v5M14 11v5"/>'),
+    edit: s('<path d="M4 20h4.2L19 9.2a2.2 2.2 0 0 0-3.1-3.1L5 16.9V20Z"/><path d="m14.4 7.4 3.1 3.1"/>'),
     logout: s('<path d="M10 4H6.5A1.6 1.6 0 0 0 5 5.6v12.8A1.6 1.6 0 0 0 6.6 20H10"/><path d="m14 8 4 4-4 4M18 12H9"/>'),
     sparkles: s('<path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 14l.7 1.8 1.8.7-1.8.7L5 19l-.7-1.8L2.5 16.5l1.8-.7L5 14Z" fill="currentColor" stroke="none"/>'),
     heart: s('<path d="M12 20.5S3.5 15.4 3.5 9.3A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.5 2.9c0 6.1-8.5 11.2-8.5 11.2Z" stroke-width="1.45"/>'),
@@ -177,6 +178,7 @@
     authMode: 'login',
     notificationsRead: false,
     routineTab: 'morning',
+    profileEditing: false,
     sheet: null,
     navTimer: null,
     camera: freshCamera(),
@@ -1574,6 +1576,7 @@
   // Profile sheet (account, skin profile edit, history, privacy)
   // ---------------------------------------------------------------------------
   async function openProfileSheet() {
+    ui.profileEditing = false;
     openSheet(`
       <div class="sheet profile-sheet" role="dialog" aria-modal="true" aria-label="Your skin profile">
         <div class="sheet-handle"></div>
@@ -1616,6 +1619,27 @@
         </div>`).join('')
       : `<p class="history-empty">No saved routines yet. Build your routine after a skin analysis and tap “Save My Routine”.</p>`;
 
+    const skinLabel = ({ normal: 'Normal', dry: 'Dry', oily: 'Oily', combination: 'Combination' })[profile.skin_type] || '—';
+    const sensLabel = ({ low: 'Low', moderate: 'Moderate', high: 'High' })[profile.sensitivity] || '—';
+    const concernMap = Object.fromEntries(concernChoices);
+    const concernTags = concerns.length
+      ? concerns.map((c) => `<span class="tag">${e(concernMap[c] || titleCase(c))}</span>`).join('')
+      : '<span class="profile-summary-empty">—</span>';
+    const summaryHtml = `
+          <section class="profile-summary" data-profile-summary ${ui.profileEditing ? 'hidden' : ''}>
+            <div class="profile-summary-head">
+              <h3 class="section-mini-title">${ico('leaf')} Skin Profile</h3>
+              <button class="btn btn-outline btn-sm profile-edit-btn" type="button" data-action="edit-profile">${ico('edit')} Edit Skin Profile</button>
+            </div>
+            <div class="profile-summary-grid">
+              <div class="profile-summary-item"><span>Skin type</span><strong>${e(skinLabel)}</strong></div>
+              <div class="profile-summary-item"><span>Sensitivity</span><strong>${e(sensLabel)}</strong></div>
+            </div>
+            <div class="profile-summary-field"><span>Concerns</span><div class="tag-row">${concernTags}</div></div>
+            <div class="profile-summary-field"><span>Allergies / ingredients to avoid</span><p class="no-i18n">${profile.allergies ? e(profile.allergies) : '—'}</p></div>
+            <div class="profile-summary-field"><span>Previous irritation from skincare</span><p class="no-i18n">${profile.irritation_history ? e(profile.irritation_history) : '—'}</p></div>
+          </section>`;
+
     const html = `
       <div class="sheet profile-sheet" role="dialog" aria-modal="true" aria-label="Your skin profile">
         <div class="sheet-handle"></div>
@@ -1626,7 +1650,9 @@
             <div><p class="eyebrow">YOUR ACCOUNT</p><h2 class="sheet-title sheet-title--sm">${e(state.user?.name || '')}</h2><p class="profile-email">${e(state.user?.email || '')}</p></div>
           </div>
 
-          <form data-form="profile" class="profile-form" novalidate>
+          ${summaryHtml}
+
+          <form data-form="profile" class="profile-form" novalidate ${ui.profileEditing ? '' : 'hidden'}>
             <h3 class="section-mini-title">${ico('leaf')} Skin Profile</h3>
             <div class="field-row">
               <div class="field"><label for="pf-skin">Skin type</label><select class="input select-input" id="pf-skin" name="skin_type">${[['normal', 'Normal'], ['dry', 'Dry'], ['oily', 'Oily'], ['combination', 'Combination']].map(([v, l]) => `<option value="${v}" ${profile.skin_type === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
@@ -1705,6 +1731,7 @@
       state.compatibility = null;
       toast(res.recomputed ? 'Profile saved. Your insights, matches and routine have been refreshed.' : 'Skin profile saved.', 'success');
       // Close and re-render the current view so updated insights, matches and routine are shown.
+      ui.profileEditing = false;
       closeSheet(true);
       if (['result', 'recommendations', 'routine', 'home', 'compatibility'].includes(parseRoute().name)) handleRoute();
     } catch (err) {
@@ -1863,6 +1890,19 @@
         go('home');
         break;
       case 'open-profile': openProfileSheet(); break;
+      case 'edit-profile': {
+        ui.profileEditing = true;
+        const sheet = target.closest('.sheet') || app;
+        const summary = $('[data-profile-summary]', sheet);
+        const form = $('[data-form="profile"]', sheet);
+        if (summary) summary.hidden = true;
+        if (form) {
+          form.hidden = false;
+          const first = $('#pf-skin', form);
+          if (first) { try { first.focus({ preventScroll: true }); } catch (err) { first.focus(); } }
+        }
+        break;
+      }
       case 'open-tips': openTipsSheet(); break;
       case 'open-quick-access': openQuickSheet(); break;
       case 'open-notifications': openNotificationsSheet(); break;

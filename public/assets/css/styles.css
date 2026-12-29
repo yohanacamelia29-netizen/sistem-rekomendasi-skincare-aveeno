@@ -935,6 +935,20 @@ textarea.input { height: auto; min-height: 70px; padding: 12px 14px; resize: ver
 .profile-form { padding: 13px 13px 2px; border-radius: 22px; background: rgba(255, 251, 245, 0.58); border: 1px solid rgba(255, 255, 255, 0.74); margin-bottom: 16px; }
 .profile-form .field { margin-bottom: 10px; }
 .profile-form .input { height: 44px; font-size: 13px; background-color: rgba(255, 253, 249, 0.82); }
+.profile-summary { padding: 13px 13px 12px; border-radius: 22px; background: rgba(255, 251, 245, 0.58); border: 1px solid rgba(255, 255, 255, 0.74); margin-bottom: 16px; }
+.profile-summary-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+.profile-summary-head .section-mini-title { margin: 0; }
+.profile-edit-btn { height: 36px; padding: 0 13px; font-size: 11.8px; gap: 6px; flex: none; white-space: nowrap; }
+.profile-edit-btn .ico { font-size: 14px; }
+.profile-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.profile-summary-item { padding: 9px 11px; border-radius: 14px; background: rgba(255, 253, 249, 0.72); border: 1px solid rgba(255, 255, 255, 0.78); min-width: 0; }
+.profile-summary-item span { display: block; font-size: 10.2px; font-weight: 600; color: #7a6553; margin-bottom: 2px; }
+.profile-summary-item strong { display: block; font-size: 13px; font-weight: 700; color: #2f2319; line-height: 1.3; }
+.profile-summary-field { margin-top: 10px; }
+.profile-summary-field > span { display: block; font-size: 10.2px; font-weight: 600; color: #7a6553; margin-bottom: 4px; }
+.profile-summary-field p { margin: 0; font-size: 12.2px; line-height: 1.45; color: #33261b; font-weight: 500; overflow-wrap: anywhere; }
+.profile-summary-empty { font-size: 12px; color: #8b7663; }
+.profile-summary .tag { height: 26px; padding: 0 10px; font-size: 10.8px; }
 .section-mini-title { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: #35261b; margin: 0 0 9px; letter-spacing: -0.1px; }
 .section-mini-title .ico { font-size: 15px; color: #7b654f; }
 .profile-section { margin-bottom: 17px; }
