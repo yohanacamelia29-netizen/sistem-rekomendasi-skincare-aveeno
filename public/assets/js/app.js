@@ -1621,10 +1621,6 @@
 
     const skinLabel = ({ normal: 'Normal', dry: 'Dry', oily: 'Oily', combination: 'Combination' })[profile.skin_type] || '—';
     const sensLabel = ({ low: 'Low', moderate: 'Moderate', high: 'High' })[profile.sensitivity] || '—';
-    const concernMap = Object.fromEntries(concernChoices);
-    const concernTags = concerns.length
-      ? concerns.map((c) => `<span class="tag">${e(concernMap[c] || titleCase(c))}</span>`).join('')
-      : '<span class="profile-summary-empty">—</span>';
     const summaryHtml = `
           <section class="profile-summary" data-profile-summary ${ui.profileEditing ? 'hidden' : ''}>
             <div class="profile-summary-head">
@@ -1635,9 +1631,6 @@
               <div class="profile-summary-item"><span>Skin type</span><strong>${e(skinLabel)}</strong></div>
               <div class="profile-summary-item"><span>Sensitivity</span><strong>${e(sensLabel)}</strong></div>
             </div>
-            <div class="profile-summary-field"><span>Concerns</span><div class="tag-row">${concernTags}</div></div>
-            <div class="profile-summary-field"><span>Allergies / ingredients to avoid</span><p class="no-i18n">${profile.allergies ? e(profile.allergies) : '—'}</p></div>
-            <div class="profile-summary-field"><span>Previous irritation from skincare</span><p class="no-i18n">${profile.irritation_history ? e(profile.irritation_history) : '—'}</p></div>
           </section>`;
 
     const html = `
