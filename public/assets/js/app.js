@@ -482,8 +482,8 @@
           <p class="sheet-sub">${sub}</p>
           ${oauthNotice}
           ${isRegister ? `<div class="notice notice--soft">${ico('info')}<p>${emailHint}</p></div>` : ''}
-          <form data-form="auth" data-mode="${isRegister ? 'register' : 'login'}" novalidate>
-            <div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="190" value="${e(rememberedEmail)}"></div>
+          <form data-form="auth" data-mode="${isRegister ? 'register' : 'login'}" autocomplete="on" novalidate>
+            <div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="you@example.com" maxlength="190" value="${e(rememberedEmail)}"></div>
             <div class="field"><label for="auth-password">Password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="${isRegister ? 'At least 4 characters' : 'Your password'}" maxlength="72"></div>
             <div class="form-error" data-form-error role="alert"></div>
             <button class="btn btn-olive btn-block" type="submit"><span class="btn-label">${isRegister ? 'Create Account' : 'Log In'}</span>${ico('arrowRight')}</button>
@@ -520,6 +520,7 @@
       const res = await api(mode === 'register' ? 'register' : 'login', payload, 'POST', { allow401: true });
       const isNewUser = !!(res.profile && res.profile.is_new);
       try { localStorage.setItem('aveeno_last_email', payload.email); } catch (saveErr) { /* storage unavailable */ }
+      offerPasswordSave(payload.email, payload.password, res.user && res.user.name);
       applySession(res);
       closeSheet(true);
       ui.notificationsRead = false;
@@ -529,6 +530,17 @@
       showFormError(errorBox, err.message);
       setBtnBusy(btn, false);
     }
+  }
+
+  // Ask the browser's native password manager (Chrome/Edge/Safari) whether it
+  // wants to save or update the password after a successful login/sign-up.
+  function offerPasswordSave(email, password, displayName) {
+    try {
+      if (typeof window.PasswordCredential !== 'function' || !navigator.credentials || typeof navigator.credentials.store !== 'function') return;
+      const cred = new window.PasswordCredential({ id: email, name: displayName || email, password });
+      const pending = navigator.credentials.store(cred);
+      if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+    } catch (err) { /* password manager not available in this browser */ }
   }
 
   function showFormError(box, message) {
