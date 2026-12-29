@@ -479,7 +479,7 @@
           <h2 class="sheet-title">${title}</h2>
           <p class="sheet-sub">${sub}</p>
           ${oauthNotice}
-          <div class="notice notice--soft">${ico('info')}<p>${emailHint}</p></div>
+          ${isRegister ? `<div class="notice notice--soft">${ico('info')}<p>${emailHint}</p></div>` : ''}
           <form data-form="auth" data-mode="${isRegister ? 'register' : 'login'}" novalidate>
             <div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="190"></div>
             <div class="field"><label for="auth-password">Password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="${isRegister ? 'At least 4 characters' : 'Your password'}" maxlength="72"></div>
