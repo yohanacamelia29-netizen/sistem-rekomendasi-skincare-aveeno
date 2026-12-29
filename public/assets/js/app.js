@@ -465,9 +465,7 @@
     const oauthNotice = isOAuth
       ? `<div class="notice notice--soft">${ico('info')}<p>${e(tf('socialNotice', { provider }))}</p></div>`
       : '';
-    const emailHint = isRegister
-      ? 'Just enter your email and a password (at least 4 characters).'
-      : 'Enter your own email and a password (at least 4 characters). New here? Your account is created automatically.';
+    const emailHint = 'Enter your own email and a password (at least 4 characters). New here? Your account is created automatically.';
     const title = isRegister ? 'Create your account' : (mode === 'email' || isOAuth ? 'Continue with email' : 'Welcome back');
     const sub = isRegister
       ? 'Save your skin profile, analysis results and routines in one private place.'
