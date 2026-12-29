@@ -256,6 +256,16 @@
     }
     let json = null;
     try { json = await res.json(); } catch (parseError) { json = null; }
+    if (res.status === 419 && !options._csrfRetried) {
+      // The session token can go stale after a logout or on a stateless host:
+      // refresh it once and transparently repeat the request so login never dead-ends.
+      try {
+        const sres = await fetch('api.php?action=session', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } });
+        const sjson = await sres.json();
+        if (sjson && sjson.csrf) state.csrf = sjson.csrf;
+      } catch (refreshError) { /* retry below with existing token */ }
+      return api(action, data, method, { ...options, _csrfRetried: true });
+    }
     if (!res.ok || !json || json.ok === false) {
       const err = new Error((json && json.error) || 'Something went wrong. Please try again.');
       err.status = res.status;
@@ -456,8 +466,8 @@
       ? `<div class="notice notice--soft">${ico('info')}<p>${e(tf('socialNotice', { provider }))}</p></div>`
       : '';
     const emailHint = isRegister
-      ? 'Just enter your email and a password (at least 6 characters).'
-      : 'Enter your own email and a password (at least 6 characters). New here? Your account is created automatically.';
+      ? 'Just enter your email and a password (at least 4 characters).'
+      : 'Enter your own email and a password (at least 4 characters). New here? Your account is created automatically.';
     const title = isRegister ? 'Create your account' : (mode === 'email' || isOAuth ? 'Continue with email' : 'Welcome back');
     const sub = isRegister
       ? 'Save your skin profile, analysis results and routines in one private place.'
@@ -474,7 +484,7 @@
           <div class="notice notice--soft">${ico('info')}<p>${emailHint}</p></div>
           <form data-form="auth" data-mode="${isRegister ? 'register' : 'login'}" novalidate>
             <div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="190"></div>
-            <div class="field"><label for="auth-password">Password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="${isRegister ? 'At least 6 characters' : 'Your password'}" maxlength="72"></div>
+            <div class="field"><label for="auth-password">Password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="${isRegister ? 'At least 4 characters' : 'Your password'}" maxlength="72"></div>
             <div class="form-error" data-form-error role="alert"></div>
             <button class="btn btn-olive btn-block" type="submit"><span class="btn-label">${isRegister ? 'Create Account' : 'Log In'}</span>${ico('arrowRight')}</button>
           </form>
@@ -499,11 +509,11 @@
     if (mode === 'register') {
       if (!payload.email) return showFormError(errorBox, 'Please enter your email address.');
       if (!emailOk) return showFormError(errorBox, 'Please enter a valid email address.');
-      if (payload.password.length < 6) return showFormError(errorBox, 'Password must be at least 6 characters.');
+      if (payload.password.length < 4) return showFormError(errorBox, 'Password must be at least 4 characters.');
     } else {
       if (!payload.email || !payload.password) return showFormError(errorBox, 'Please enter your email and password.');
       if (!emailOk) return showFormError(errorBox, 'Please enter a valid email address.');
-      if (payload.password.length < 6) return showFormError(errorBox, 'Password must be at least 6 characters.');
+      if (payload.password.length < 4) return showFormError(errorBox, 'Password must be at least 4 characters.');
     }
     setBtnBusy(btn, true, mode === 'register' ? 'Creating account…' : 'Logging in…');
     try {

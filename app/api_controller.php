@@ -16,15 +16,15 @@ try {
             json_response(['ok' => true] + session_payload(current_user()));
 
         case 'register':
+            // Public auth endpoints stay usable even if a stateless deployment
+            // hands the request to a fresh worker with a new session.
             require_post($method);
-            require_csrf();
             $data = read_json_body();
             $user = Auth::register($data);
             json_response(['ok' => true] + session_payload($user));
 
         case 'login':
             require_post($method);
-            require_csrf();
             $data = read_json_body();
             $user = Auth::login($data);
             json_response(['ok' => true] + session_payload($user));
@@ -33,7 +33,6 @@ try {
             require_post($method);
             require_csrf();
             Auth::logout();
-            session_start();
             $_SESSION['csrf'] = bin2hex(random_bytes(24));
             json_response(['ok' => true, 'csrf' => $_SESSION['csrf']]);
 

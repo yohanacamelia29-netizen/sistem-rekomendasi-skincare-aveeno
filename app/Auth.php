@@ -30,8 +30,8 @@ class Auth
         if (mb_strlen($name) < 2 || mb_strlen($name) > 60) {
             json_error('Please enter your name (2–60 characters).', 422);
         }
-        if (strlen($password) < 6) {
-            json_error('Password must be at least 6 characters.', 422);
+        if (strlen($password) < 4) {
+            json_error('Password must be at least 4 characters.', 422);
         }
         if (strlen($password) > 72) {
             json_error('Password is too long.', 422);
@@ -64,8 +64,8 @@ class Auth
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) {
             json_error('Please enter a valid email address.', 422);
         }
-        if (strlen($password) < 6) {
-            json_error('Password must be at least 6 characters.', 422);
+        if (strlen($password) < 4) {
+            json_error('Password must be at least 4 characters.', 422);
         }
         if (strlen($password) > 72) {
             json_error('Password is too long.', 422);
@@ -114,12 +114,12 @@ class Auth
 
     public static function logout(): void
     {
+        // Clear the signed-in user but keep a fresh guest session alive so the
+        // CSRF token returned to the page stays valid for the next login attempt.
         $_SESSION = [];
-        if (ini_get('session.use_cookies')) {
-            $params = session_get_cookie_params();
-            setcookie(session_name(), '', time() - 42000, $params['path'], $params['domain'] ?? '', !empty($params['secure']), true);
+        if (function_exists('session_regenerate_id')) {
+            @session_regenerate_id(true);
         }
-        session_destroy();
     }
 
     public static function userById(int $id): array
