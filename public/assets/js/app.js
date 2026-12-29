@@ -449,13 +449,16 @@
 
   function openAuthSheet(mode = 'login') {
     const isRegister = mode === 'register';
-    const isSocial = mode === 'google' || mode === 'apple' || mode === 'email';
-    const provider = mode === 'google' ? 'Google' : mode === 'apple' ? 'Apple' : 'Email';
+    const isOAuth = mode === 'google' || mode === 'apple';
+    const provider = mode === 'google' ? 'Google' : 'Apple';
     ui.authMode = isRegister ? 'register' : 'login';
-    const notice = isSocial
-      ? `<div class="notice notice--soft">${ico('info')}<p>${mode === 'email' ? 'Continue with your email and password below.' : e(tf('socialNotice', { provider }))}</p></div>`
+    const oauthNotice = isOAuth
+      ? `<div class="notice notice--soft">${ico('info')}<p>${e(tf('socialNotice', { provider }))}</p></div>`
       : '';
-    const title = isRegister ? 'Create your account' : (isSocial && mode !== 'email' ? 'Continue with email' : 'Welcome back');
+    const emailHint = isRegister
+      ? 'Just enter your email and a password (at least 6 characters).'
+      : 'Enter your own email and a password (at least 6 characters). New here? Your account is created automatically.';
+    const title = isRegister ? 'Create your account' : (mode === 'email' || isOAuth ? 'Continue with email' : 'Welcome back');
     const sub = isRegister
       ? 'Save your skin profile, analysis results and routines in one private place.'
       : 'Log in to pick up your skin journey where you left it.';
@@ -467,12 +470,11 @@
           <p class="eyebrow">${isRegister ? 'JOIN AVEENO SKINCARE AI' : 'AVEENO SKINCARE AI'}</p>
           <h2 class="sheet-title">${title}</h2>
           <p class="sheet-sub">${sub}</p>
-          ${notice}
+          ${oauthNotice}
+          <div class="notice notice--soft">${ico('info')}<p>${emailHint}</p></div>
           <form data-form="auth" data-mode="${isRegister ? 'register' : 'login'}" novalidate>
-            ${isRegister ? `<div class="field"><label for="auth-name">Full name</label><input class="input" id="auth-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alya Putri" maxlength="60"></div>` : ''}
             <div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="190"></div>
-            <div class="field"><label for="auth-password">Password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="${isRegister ? 'At least 8 characters' : 'Your password'}" maxlength="72"></div>
-            ${isRegister ? `<div class="field"><label for="auth-confirm">Confirm password</label><input class="input" id="auth-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Repeat your password" maxlength="72"></div>` : ''}
+            <div class="field"><label for="auth-password">Password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="${isRegister ? 'At least 6 characters' : 'Your password'}" maxlength="72"></div>
             <div class="form-error" data-form-error role="alert"></div>
             <button class="btn btn-olive btn-block" type="submit"><span class="btn-label">${isRegister ? 'Create Account' : 'Log In'}</span>${ico('arrowRight')}</button>
           </form>
@@ -480,7 +482,7 @@
           ${isRegister ? `<p class="fine-print">${ico('lock')} Your photo and skin profile are stored privately and can be deleted any time from Profile.</p>` : ''}
         </div>
       </div>
-    `, { focus: isRegister ? '#auth-name' : (isSocial ? '#auth-email' : '#auth-email'), name: 'auth' });
+    `, { focus: '#auth-email', name: 'auth' });
   }
 
   async function submitAuth(form) {
@@ -490,26 +492,27 @@
     errorBox.textContent = '';
     const fd = new FormData(form);
     const payload = {
-      name: String(fd.get('name') || '').trim(),
       email: String(fd.get('email') || '').trim(),
       password: String(fd.get('password') || ''),
-      confirm: String(fd.get('confirm') || ''),
     };
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
     if (mode === 'register') {
-      if (payload.name.length < 2) return showFormError(errorBox, 'Please enter your full name.');
       if (!payload.email) return showFormError(errorBox, 'Please enter your email address.');
-      if (payload.password.length < 8) return showFormError(errorBox, 'Password must be at least 8 characters.');
-      if (payload.password !== payload.confirm) return showFormError(errorBox, 'Passwords do not match.');
+      if (!emailOk) return showFormError(errorBox, 'Please enter a valid email address.');
+      if (payload.password.length < 6) return showFormError(errorBox, 'Password must be at least 6 characters.');
     } else {
       if (!payload.email || !payload.password) return showFormError(errorBox, 'Please enter your email and password.');
+      if (!emailOk) return showFormError(errorBox, 'Please enter a valid email address.');
+      if (payload.password.length < 6) return showFormError(errorBox, 'Password must be at least 6 characters.');
     }
     setBtnBusy(btn, true, mode === 'register' ? 'Creating account…' : 'Logging in…');
     try {
       const res = await api(mode === 'register' ? 'register' : 'login', payload, 'POST', { allow401: true });
+      const isNewUser = !!(res.profile && res.profile.is_new);
       applySession(res);
       closeSheet(true);
       ui.notificationsRead = false;
-      toast(tf(mode === 'register' ? 'welcomeNew' : 'welcomeBack', { name: firstName() }), 'success');
+      toast(tf(isNewUser ? 'welcomeNew' : 'welcomeBack', { name: firstName() }), 'success');
       go('home');
     } catch (err) {
       showFormError(errorBox, err.message);

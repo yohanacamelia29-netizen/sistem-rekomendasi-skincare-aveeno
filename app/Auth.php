@@ -1,26 +1,42 @@
 <?php
 class Auth
 {
+    private static function nameFromEmail(string $email): string
+    {
+        $local = strstr($email, '@', true);
+        $name = preg_replace('/[._\-+]+/', ' ', (string) $local);
+        $name = trim(preg_replace('/\s+/', ' ', (string) $name));
+        if ($name === '') {
+            return 'Aveeno Member';
+        }
+        $name = mb_strtoupper(mb_substr($name, 0, 1)) . mb_substr($name, 1);
+        if (mb_strlen($name) < 2) {
+            return 'Aveeno Member';
+        }
+        return mb_substr($name, 0, 60);
+    }
+
     public static function register(array $data): array
     {
-        $name = trim((string) ($data['name'] ?? ''));
         $email = strtolower(trim((string) ($data['email'] ?? '')));
         $password = (string) ($data['password'] ?? '');
         $confirm = (string) ($data['confirm'] ?? '');
+        $rawName = trim((string) ($data['name'] ?? ''));
 
-        if (mb_strlen($name) < 2 || mb_strlen($name) > 60) {
-            json_error('Please enter your name (2–60 characters).', 422);
-        }
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) {
             json_error('Please enter a valid email address.', 422);
         }
-        if (strlen($password) < 8) {
-            json_error('Password must be at least 8 characters.', 422);
+        $name = $rawName !== '' ? $rawName : self::nameFromEmail($email);
+        if (mb_strlen($name) < 2 || mb_strlen($name) > 60) {
+            json_error('Please enter your name (2–60 characters).', 422);
+        }
+        if (strlen($password) < 6) {
+            json_error('Password must be at least 6 characters.', 422);
         }
         if (strlen($password) > 72) {
             json_error('Password is too long.', 422);
         }
-        if ($password !== $confirm) {
+        if ($confirm !== '' && $password !== $confirm) {
             json_error('Passwords do not match.', 422);
         }
 
@@ -45,11 +61,38 @@ class Auth
         if ($email === '' || $password === '') {
             json_error('Please enter your email and password.', 422);
         }
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) {
+            json_error('Please enter a valid email address.', 422);
+        }
+        if (strlen($password) < 6) {
+            json_error('Password must be at least 6 characters.', 422);
+        }
+        if (strlen($password) > 72) {
+            json_error('Password is too long.', 422);
+        }
         $pdo = Database::pdo();
         $stmt = $pdo->prepare('SELECT * FROM users WHERE email = ?');
         $stmt->execute([$email]);
         $user = $stmt->fetch();
-        if (!$user || !password_verify($password, $user['password_hash'])) {
+        if (!$user) {
+            // Friendly first-time login: if the email is new, create the account
+            // automatically with the password the visitor just chose.
+            try {
+                $insert = $pdo->prepare('INSERT INTO users (name, email, password_hash, auth_provider, created_at) VALUES (?, ?, ?, ?, ?)');
+                $insert->execute([self::nameFromEmail($email), $email, password_hash($password, PASSWORD_DEFAULT), 'email', now_iso()]);
+                $userId = (int) $pdo->lastInsertId();
+                self::startSession($userId);
+                return self::userById($userId);
+            } catch (Throwable $e) {
+                // Another request created the account at the same moment: fall through and verify.
+                $stmt->execute([$email]);
+                $user = $stmt->fetch();
+                if (!$user) {
+                    json_error('Email or password is incorrect.', 401);
+                }
+            }
+        }
+        if (!password_verify($password, $user['password_hash'])) {
             json_error('Email or password is incorrect.', 401);
         }
         if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
