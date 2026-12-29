@@ -982,6 +982,339 @@ textarea.input { height: auto; min-height: 70px; padding: 12px 14px; resize: ver
   .auth-tagline { font-size: 15px; }
 }
 
+/* ==========================================================================
+   Responsive app shell — no phone mockup on any device.
+   Phones (<= 600px) keep the full-bleed compact design above.
+   Tablets (601px+), laptops and desktops get native full-viewport layouts.
+   ========================================================================== */
+.stage { display: none !important; }
+body { background: #f7ead8; }
+.device {
+  --phone-scale: 1;
+  position: fixed; left: 0; top: 0;
+  box-sizing: border-box;
+  width: 100vw; height: 100vh; height: 100dvh;
+  transform: none !important;
+  border: 0; border-radius: 0; box-shadow: none;
+  background: #f7ead8;
+}
+
+@media (min-width: 601px) {
+  .statusbar, .home-indicator, .dynamic-island { display: none !important; }
+
+  /* full-viewport cream backdrops (no cropped phone-shaped SVG canvases) */
+  .bg-cream, .bg-result, .bg-dash, .bg-analysis { display: none; }
+  .screen-recs, .screen-compat, .screen-routine, .screen-result, .screen-dash {
+    background:
+      radial-gradient(ellipse 70% 50% at 12% 0%, rgba(255, 251, 244, 0.9) 0%, transparent 62%),
+      radial-gradient(ellipse 62% 55% at 100% 100%, rgba(216, 184, 140, 0.55) 0%, transparent 66%),
+      radial-gradient(ellipse 55% 42% at 88% 12%, rgba(238, 219, 192, 0.65) 0%, transparent 70%),
+      linear-gradient(165deg, #fbf4e9 0%, #f5e8d5 48%, #eddcc4 100%);
+  }
+  .screen-auth { background: #f5e8d4; }
+  .bg-auth { background-image: url('../images/bg-auth-wide.svg'); background-size: cover; background-position: center; }
+  .screen-closing { background: #e5caa5; }
+
+  /* no fake phone status bar: tighten the top spacing of scrollable screens */
+  .recs-scroll, .result-scroll, .routine-scroll, .compat-scroll { padding-top: 30px; padding-bottom: 46px; }
+
+  /* visible, discreet scrollbars on mouse/trackpad devices */
+  .screen-scroll, .sheet-body { scrollbar-width: thin; scrollbar-color: rgba(120, 90, 60, 0.3) transparent; }
+  .screen-scroll::-webkit-scrollbar, .sheet-body::-webkit-scrollbar { display: block; width: 8px; }
+  .screen-scroll::-webkit-scrollbar-thumb, .sheet-body::-webkit-scrollbar-thumb { background: rgba(120, 90, 60, 0.28); border-radius: 99px; border: 2px solid transparent; background-clip: content-box; }
+
+  /* sheets become centred bottom dialogs on larger screens */
+  .sheet { left: 0; right: 0; width: 100%; max-width: 680px; margin-left: auto; margin-right: auto; max-height: 88%; }
+  .sheet-body { padding: 14px 30px 30px; }
+  .sheet-title { font-size: 27px; }
+  .detail-stage { height: 250px; }
+  .boot-logo { font-size: 82px; }
+
+  /* ---------- Auth (tablet portrait) ---------- */
+  .auth-content { padding: 56px 36px 34px; }
+  .auth-brand { margin-top: 5vh; }
+  .brand-logo { font-size: 88px; }
+  .auth-tagline { font-size: 19px; margin-top: 18px; }
+  .auth-sub { font-size: 14.5px; margin-top: 24px; }
+  .auth-actions { width: 100%; max-width: 430px; margin: auto auto 0; gap: 14px; }
+  .auth-btn { height: 54px; font-size: 15.5px; }
+  .auth-divider { width: 100%; font-size: 11.5px; margin: 2px auto; }
+  .auth-socials { gap: 18px; }
+  .social-btn { width: 50px; height: 50px; }
+  .social-btn svg { width: 21px; height: 21px; }
+  .social-btn .ico { font-size: 20px; }
+  .auth-footer { font-size: 13px; margin-top: 18px; }
+
+  /* ---------- Dashboard ---------- */
+  .dash-scroll { padding: 24px 24px 108px; }
+  .dash-hero { max-width: 760px; margin: 0 auto; height: 520px; border-radius: 32px; box-shadow: 0 22px 46px rgba(72, 45, 25, 0.16); }
+  .dash-model { top: 6%; right: -12px; height: 98%; }
+  .dash-top { top: 30px; left: 32px; right: 28px; }
+  .dash-logo { font-size: 46px; }
+  .dash-bell { width: 44px; height: 44px; font-size: 26px; border-radius: 50%; background: rgba(255, 250, 240, 0.42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .dash-greeting { top: 186px; left: 34px; width: 46%; }
+  .dash-greeting h1 { font-size: 35px; letter-spacing: -0.8px; margin-bottom: 9px; }
+  .dash-greeting p { font-size: 13px; }
+  .dash-oat { left: 22px; top: 334px; width: 178px; height: 150px; }
+  .analysis-card { max-width: 660px; margin: -76px auto 0; min-height: 122px; padding: 15px 18px; gap: 14px; border-radius: 28px; }
+  .analysis-cam { width: 82px; height: 82px; padding: 6px; }
+  .analysis-cam-ring { font-size: 30px; }
+  .analysis-copy strong { font-size: 18px; }
+  .analysis-copy small { font-size: 11.4px; margin-top: 5px; }
+  .analysis-arrow { width: 42px; height: 42px; font-size: 20px; }
+  .quick-head { max-width: 760px; margin: 0 auto; padding: 34px 4px 14px; }
+  .quick-head h2 { font-size: 20px; }
+  .see-all { font-size: 12.5px; }
+  .quick-grid { max-width: 760px; margin: 0 auto; padding: 0; gap: 14px; }
+  .quick-tile { min-height: 118px; padding: 16px 8px 12px; border-radius: 24px; gap: 9px; }
+  .quick-icon { width: 54px; height: 54px; font-size: 25px; }
+  .quick-label { font-size: 12px; }
+  .dash-spacer { height: 8px; }
+  .bottom-nav { height: 80px; padding: 10px 18px 16px; }
+  .nav-item { font-size: 12px; gap: 5px; }
+  .nav-item .ico { font-size: 26px; }
+
+  /* ---------- Recommendations ---------- */
+  .recs-scroll { padding-bottom: 108px; }
+  .recs-inner { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .recs-title { font-size: 28px; letter-spacing: -0.65px; margin-bottom: 6px; }
+  .recs-sub { font-size: 14px; margin-bottom: 18px; }
+  .filter-row { gap: 10px; margin-bottom: 16px; }
+  .filter-chip { height: 36px; padding: 0 18px; font-size: 13px; }
+  .product-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 640px; margin: 0 auto; }
+  .product-card { grid-template-columns: 148px minmax(0, 1fr); gap: 12px; padding: 12px; border-radius: 26px; min-height: 0; }
+  .product-stage { border-radius: 20px; padding: 9px; }
+  .product-stage .product-img { max-height: 205px; }
+  .product-badge-row { min-height: 25px; margin-bottom: 6px; }
+  .best-badge { height: 24px; font-size: 11px; padding: 0 10px; }
+  .product-name { font-size: 17px; margin-bottom: 6px; }
+  .product-desc { font-size: 13px; line-height: 1.45; margin-bottom: 12px; }
+  .btn-details { height: 40px; font-size: 13px; padding: 0 13px 0 17px; }
+  .btn-details .ico { font-size: 16px; }
+  .recs-footer { margin-top: 22px; }
+  .empty-card { max-width: 560px; margin: 0 auto; padding: 36px 28px; }
+  .catalog-note { max-width: 640px; margin: 0 auto; }
+
+  /* ---------- Result ---------- */
+  .result-inner { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .result-top { height: 44px; margin-left: -6px; }
+  .result-top .ghost-back { width: 44px; height: 44px; font-size: 24px; }
+  .result-title { font-size: 28px; margin: 16px 0 6px; letter-spacing: -0.6px; }
+  .result-sub { font-size: 14.5px; margin-bottom: 22px; }
+  .result-grid { grid-template-columns: 276px minmax(0, 1fr); gap: 28px; margin: 8px 0 22px; }
+  .score-card { padding: 22px 16px 20px; border-radius: 30px; }
+  .score-ring { width: 174px; height: 174px; margin-bottom: 10px; }
+  .score-center strong { font-size: 43px; }
+  .score-center small { font-size: 22px; }
+  .score-label { font-size: 15.5px; }
+  .score-grade { font-size: 17px; }
+  .result-facts { gap: 16px; }
+  .fact-group h2 { font-size: 17px; margin-bottom: 8px; }
+  .fact-row { font-size: 14.5px; gap: 9px; margin-bottom: 7px; align-items: center; }
+  .fact-check { width: 23px; height: 23px; font-size: 13px; margin-top: 0; }
+  .insights-card { padding: 22px 24px 20px; border-radius: 28px; margin-bottom: 20px; }
+  .insights-head { gap: 12px; margin-bottom: 10px; }
+  .insights-leaf { width: 42px; height: 42px; font-size: 22px; }
+  .insights-head h2 { font-size: 20px; }
+  .insights-text { font-size: 14.5px; line-height: 1.6; margin-bottom: 10px; }
+  .obs-list { font-size: 13px; line-height: 1.5; margin: 0 0 10px 18px; }
+  .quality-note { font-size: 11.5px; padding: 9px 12px; }
+  .insight-meta { gap: 6px; margin: 10px 0 7px; }
+  .insight-meta span { font-size: 11px; padding: 4px 11px; }
+  .engine-note { font-size: 10.5px; }
+  .result-cta { display: flex; max-width: 440px; margin: 0 auto; height: 58px; font-size: 15px; }
+  .result-cta .ico { font-size: 20px; }
+  .result-fine { max-width: 560px; margin: 14px auto 0; font-size: 10.8px; justify-content: center; text-align: center; }
+
+  /* ---------- Routine ---------- */
+  .routine-inner { max-width: 840px; margin: 0 auto; padding: 4px 32px 0; }
+  .routine-head { height: 44px; }
+  .routine-head h1 { font-size: 25px; letter-spacing: -0.45px; }
+  .routine-head .ghost-back { left: -8px; width: 40px; height: 40px; font-size: 22px; opacity: 0.65; }
+  .routine-tabs { max-width: 520px; margin: 18px auto 8px; padding-bottom: 12px; }
+  .routine-tab { height: 42px; font-size: 15.5px; gap: 9px; }
+  .tab-emoji { width: 22px; height: 22px; }
+  .routine-tab-underline { width: 22px; }
+  .timeline { max-width: 650px; margin: 0 auto; padding-top: 14px; }
+  .timeline-line { left: 14px; top: 62px; bottom: 60px; }
+  .routine-step { grid-template-columns: 28px 84px minmax(0, 1fr); gap: 14px; padding: 14px 0; }
+  .routine-num { width: 28px; height: 28px; font-size: 12.5px; }
+  .routine-tile { width: 84px; height: 84px; padding: 7px; border-radius: 20px; }
+  .routine-placeholder { width: 48px; height: 48px; font-size: 23px; }
+  .routine-copy h3 { font-size: 17.5px; margin-bottom: 3px; }
+  .routine-product { font-size: 13.5px; line-height: 1.36; }
+  .pro-tip { max-width: 650px; margin: 12px auto 16px; padding: 16px 18px; border-radius: 24px; gap: 15px; }
+  .pro-tip-bulb { width: 52px; height: 52px; }
+  .pro-tip h3 { font-size: 15.5px; margin-bottom: 3px; }
+  .pro-tip p { font-size: 13px; line-height: 1.48; -webkit-line-clamp: 3; }
+  .save-routine { display: flex; max-width: 420px; margin: 0 auto; height: 52px; font-size: 15px; }
+  .routine-scroll .fine-print { max-width: 540px; margin: 14px auto 0; font-size: 10.5px; justify-content: center; text-align: center; }
+  .screen-routine::after { top: auto; bottom: 26px; right: -10px; width: 168px; height: 292px; opacity: 0.7; }
+
+  /* ---------- Compatibility ---------- */
+  .compat-inner { max-width: 800px; margin: 0 auto; padding: 4px 32px 0; }
+  .compat-head { height: 44px; }
+  .compat-head h1 { font-size: 25px; letter-spacing: -0.45px; }
+  .compat-head .ghost-back { left: -8px; width: 40px; height: 40px; font-size: 22px; }
+  .compat-sub { font-size: 14px; margin: 8px 0 20px; }
+  .compat-pair { gap: 22px; margin-bottom: 18px; }
+  .pair-item { width: 154px; }
+  .pair-tile { width: 148px; height: 144px; margin-bottom: 10px; padding: 12px; border-radius: 26px; }
+  .pair-name { font-size: 13.5px; }
+  .pair-name span { font-size: 11.5px; }
+  .pair-plus { font-size: 34px; margin-top: -22px; }
+  .compat-pair--three .pair-item { width: 132px; }
+  .compat-pair--three .pair-tile { width: 124px; height: 124px; padding: 10px; border-radius: 23px; margin-bottom: 8px; }
+  .compat-pair--three .pair-name { font-size: 12px; }
+  .compat-pair--three .pair-name span { font-size: 10.5px; }
+  .compat-status { padding: 18px 22px 19px; border-radius: 26px; margin-bottom: 16px; }
+  .compat-status-head { gap: 10px; margin-bottom: 8px; }
+  .compat-badge-icon { width: 36px; height: 36px; font-size: 21px; }
+  .compat-status h2 { font-size: 21px; }
+  .compat-status p { font-size: 13.5px; line-height: 1.5; max-width: 560px; margin: 0 auto; }
+  .why-title { font-size: 19px; margin: 0 0 8px 4px; }
+  .why-list { padding: 6px 18px; border-radius: 24px; margin-bottom: 18px; }
+  .why-item { font-size: 13px; line-height: 1.42; padding: 8px 0; gap: 11px; }
+  .why-check { width: 22px; height: 22px; font-size: 13px; }
+  .compat-cta { display: flex; max-width: 420px; margin: 0 auto; height: 52px; font-size: 15px; }
+  .compat-scroll .fine-print { max-width: 560px; margin: 14px auto 0; font-size: 10.5px; justify-content: center; text-align: center; }
+
+  /* ---------- Analysis ---------- */
+  .screen-analysis { padding: 26px 24px 0; justify-content: flex-start; }
+  .analysis-head { margin-top: 0; height: 46px; width: 100%; max-width: 760px; }
+  .analysis-head h1 { font-size: 24px; }
+  .analysis-head .ghost-back { left: 0; width: 44px; height: 44px; font-size: 24px; }
+  .analysis-instruction { font-size: 14.5px; margin: 8px 0 2px; }
+  .scan-frame { width: min(440px, 78vw); max-width: 100%; height: min(440px, 50vh); min-height: 300px; margin: 26px 0 0; border-radius: 28px; }
+  .scan-corner { width: 40px; height: 40px; border-width: 3.6px; }
+  .scan-corner--tl { top: 16px; left: 16px; border-top-left-radius: 14px; }
+  .scan-corner--tr { top: 16px; right: 16px; border-top-right-radius: 14px; }
+  .scan-corner--bl { bottom: 16px; left: 16px; border-bottom-left-radius: 14px; }
+  .scan-corner--br { bottom: 16px; right: 16px; border-bottom-right-radius: 14px; }
+  .scan-checks { margin-top: 20px; gap: 11px; max-width: 340px; }
+  .scan-checks li { font-size: 14px; gap: 12px; }
+  .scan-check-dot { width: 21px; height: 21px; font-size: 11px; }
+  .capture-wrap { margin-top: 22px; padding: 0 0 24px; }
+  .capture-btn { width: 84px; height: 84px; }
+  .capture-btn span { width: 61px; height: 61px; }
+  .screen-analysis::before, .screen-analysis::after { width: 165px; height: 265px; bottom: 14px; }
+  .scan-fallback { padding: 28px; }
+  .scan-fallback-card { max-width: 320px; padding: 20px 18px; font-size: 13.5px; border-radius: 24px; }
+
+  /* ---------- Closing ---------- */
+  .closing-content { max-width: 760px; margin: 0 auto; padding: 8.5vh 28px 0; }
+  .closing-logo { font-size: 74px; }
+  .closing-heart { margin-top: 34px; font-size: 36px; }
+  .closing-title { font-size: 37px; margin-top: 20px; }
+  .closing-text { font-size: 15px; margin-top: 32px; }
+  .closing-btn { margin-top: 34px; height: 54px; padding: 0 34px; font-size: 15px; }
+}
+
+/* two-column product grid once there is room (large tablets and up) */
+@media (min-width: 740px) {
+  .product-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .product-list .product-card .btn-details { margin-top: auto; }
+}
+
+/* ---------- Laptops, desktops and landscape tablets (>= 900px) ---------- */
+@media (min-width: 900px) {
+  .bg-closing { background-image: url('../images/bg-closing-wide.svg'); background-size: cover; background-position: center bottom; }
+
+  /* Auth: split screen with brand on the left and actions on the right */
+  .auth-content { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); grid-template-rows: 1fr auto; align-items: center; column-gap: 48px; padding: 0 max(48px, 6vw) 0 max(64px, 8vw); text-align: left; }
+  .auth-brand { grid-column: 1; grid-row: 1; text-align: left; margin-top: 0; align-self: center; }
+  .brand-logo { font-size: 112px; letter-spacing: -3.6px; }
+  .auth-tagline { font-size: 23px; margin: 22px 0 0; max-width: 480px; }
+  .auth-sub { font-size: 16px; margin: 26px 0 0; max-width: 430px; }
+  .auth-actions { grid-column: 2; grid-row: 1; align-self: center; justify-self: center; margin: 0; width: 100%; max-width: 400px; }
+  .auth-footer { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin: 0 0 26px; padding: 0; font-size: 13px; }
+
+  /* Dashboard & Recommendations: left navigation rail instead of phone tab bar */
+  .screen-dash .bottom-nav, .screen-recs .bottom-nav {
+    position: absolute; top: 0; bottom: 0; left: 0; right: auto; width: 236px; height: auto;
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+    gap: 10px; padding: 122px 18px 28px;
+    background: linear-gradient(180deg, rgba(253, 247, 238, 0.94) 0%, rgba(247, 236, 221, 0.97) 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 10px 0 30px rgba(77, 49, 27, 0.07);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  }
+  .screen-dash .bottom-nav::before, .screen-recs .bottom-nav::before {
+    content: 'Aveeno'; position: absolute; top: 44px; left: 27px;
+    font-family: var(--font-serif); font-weight: 500; font-size: 39px; line-height: 1; letter-spacing: -1.5px; color: #2c241c;
+  }
+  .screen-dash .bottom-nav::after, .screen-recs .bottom-nav::after {
+    content: 'SKINCARE AI'; position: absolute; top: 94px; left: 29px;
+    font-family: var(--font-body); font-size: 9.5px; font-weight: 700; letter-spacing: 2.2px; color: #a17d51;
+  }
+  .screen-dash .nav-item, .screen-recs .nav-item {
+    flex-direction: row; justify-content: flex-start; gap: 13px; height: 50px; width: 100%;
+    padding: 0 16px; border-radius: 16px; font-size: 13.5px; font-weight: 600; color: #4e3d30;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .screen-dash .nav-item .ico, .screen-recs .nav-item .ico { font-size: 23px; }
+  .screen-dash .nav-item.is-active, .screen-recs .nav-item.is-active {
+    background: linear-gradient(180deg, #353928 0%, #282c1e 100%); color: #fff9ef; box-shadow: 0 10px 20px rgba(35, 38, 24, 0.22);
+  }
+  .screen-dash .nav-item.is-active .ico, .screen-recs .nav-item.is-active .ico { color: #fff9ef; }
+  .screen-dash .nav-item:hover:not(.is-active), .screen-recs .nav-item:hover:not(.is-active) { background: rgba(255, 255, 255, 0.55); }
+
+  .screen-dash .dash-scroll { left: 236px; padding: 32px 44px 48px; }
+  .screen-recs .recs-scroll { left: 236px; padding: 40px 48px 56px; }
+
+  /* Dashboard desktop composition */
+  .dash-hero { max-width: 1000px; height: 560px; border-radius: 36px; }
+  .dash-model { top: 5%; right: -10px; height: 99%; }
+  .dash-top { top: 34px; left: 38px; right: 32px; }
+  .dash-logo { font-size: 52px; }
+  .dash-greeting { top: 200px; left: 42px; width: 44%; }
+  .dash-greeting h1 { font-size: 42px; letter-spacing: -1px; margin-bottom: 10px; }
+  .dash-greeting p { font-size: 14.5px; }
+  .dash-oat { left: 30px; top: 348px; width: 200px; height: 170px; }
+  .analysis-card { max-width: 760px; min-height: 128px; padding: 16px 20px; margin-top: -80px; }
+  .analysis-cam { width: 88px; height: 88px; }
+  .analysis-cam-ring { font-size: 32px; }
+  .analysis-copy strong { font-size: 19px; }
+  .analysis-copy small { font-size: 12px; }
+  .analysis-arrow { width: 44px; height: 44px; }
+  .quick-head { max-width: 1000px; padding: 40px 4px 16px; }
+  .quick-head h2 { font-size: 22px; }
+  .see-all { font-size: 13.5px; }
+  .quick-grid { max-width: 1000px; gap: 16px; }
+  .quick-tile { min-height: 130px; padding: 18px 10px 14px; }
+  .quick-icon { width: 58px; height: 58px; font-size: 27px; }
+  .quick-label { font-size: 13px; }
+
+  /* Recommendations desktop */
+  .recs-inner { max-width: 1200px; padding: 0 48px; }
+  .recs-title { font-size: 32px; letter-spacing: -0.8px; }
+  .recs-sub { font-size: 15px; margin-bottom: 20px; }
+  .filter-chip { height: 38px; padding: 0 20px; font-size: 13.5px; }
+  .product-list { gap: 20px; }
+  .product-card { grid-template-columns: 152px minmax(0, 1fr); padding: 13px; border-radius: 28px; }
+  .product-name { font-size: 17.5px; }
+  .product-desc { font-size: 13.5px; }
+  .btn-details { height: 42px; font-size: 13.5px; }
+
+  .result-inner { max-width: 960px; }
+  .routine-inner { max-width: 880px; }
+  .compat-inner { max-width: 840px; }
+  .sheet { max-width: 720px; }
+  .closing-content { max-width: 820px; }
+}
+
+/* Large desktops: three product cards per row */
+@media (min-width: 1320px) {
+  .product-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .product-card { grid-template-columns: 128px minmax(0, 1fr); gap: 10px; padding: 11px; }
+  .product-stage { border-radius: 18px; padding: 7px; }
+  .product-stage .product-img { max-height: 190px; }
+  .product-name { font-size: 15.5px; }
+  .product-desc { font-size: 12px; line-height: 1.42; }
+  .btn-details { height: 36px; font-size: 12px; }
+  .best-badge { height: 22px; font-size: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }

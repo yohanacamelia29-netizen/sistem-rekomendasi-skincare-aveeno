@@ -9,24 +9,11 @@
   const device = document.getElementById('device');
 
   // ---------------------------------------------------------------------------
-  // Portrait phone frame (9 : 19.5). On desktop the fixed 390 × 845 screen is
-  // scaled uniformly to fit the window; on phones (<= 600px) the app is full-bleed.
+  // Responsive app shell. The app is full-bleed on every device (no phone
+  // mockup frame): phones use the compact mobile layout, while tablets, laptops
+  // and desktops switch to a spacious full-viewport layout in styles.css.
   // ---------------------------------------------------------------------------
-  const PHONE_FRAME = { width: 390, height: 845, border: 8 };
-  function fitPhoneFrame() {
-    if (!device) return;
-    if (window.innerWidth <= 600) {
-      device.style.removeProperty('--phone-scale');
-      return;
-    }
-    const outerW = PHONE_FRAME.width + PHONE_FRAME.border * 2;
-    const outerH = PHONE_FRAME.height + PHONE_FRAME.border * 2;
-    const scale = Math.min(1, (window.innerWidth - 28) / outerW, (window.innerHeight - 24) / outerH);
-    device.style.setProperty('--phone-scale', String(Math.max(0.3, Math.round(scale * 10000) / 10000)));
-  }
-  fitPhoneFrame();
-  window.addEventListener('resize', fitPhoneFrame);
-  window.addEventListener('orientationchange', fitPhoneFrame);
+  if (device) device.style.removeProperty('--phone-scale');
 
   // ---------------------------------------------------------------------------
   // Language / i18n. Static UI copy is translated through a phrase dictionary

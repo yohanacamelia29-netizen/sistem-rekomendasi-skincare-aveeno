@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#f7e8d2"/>
+      <stop offset="0.36" stop-color="#eed8b9"/>
+      <stop offset="0.7" stop-color="#dfc098"/>
+      <stop offset="1" stop-color="#cda678"/>
+    </linearGradient>
+    <radialGradient id="light" cx="42%" cy="34%" r="58%">
+      <stop offset="0" stop-color="#fff9ef" stop-opacity="0.95"/>
+      <stop offset="0.6" stop-color="#f9ead5" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e4c59f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silkA" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0" stop-color="#c3925f" stop-opacity="0.75"/>
+      <stop offset="0.3" stop-color="#f8e7d0" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#d4a36f" stop-opacity="0.8"/>
+      <stop offset="0.8" stop-color="#fff4e5" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#b37d4c" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="silkB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6e8" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#dfb689" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#b47f4e" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="oat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe9c1"/>
+      <stop offset="0.45" stop-color="#d7a65f"/>
+      <stop offset="1" stop-color="#936130"/>
+    </linearGradient>
+    <linearGradient id="oatLite" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2d3"/>
+      <stop offset="0.5" stop-color="#e5b978"/>
+      <stop offset="1" stop-color="#ad7941"/>
+    </linearGradient>
+    <linearGradient id="jarBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f1e2ca"/>
+      <stop offset="0.4" stop-color="#e3caa7"/>
+      <stop offset="0.75" stop-color="#c7a377"/>
+      <stop offset="1" stop-color="#a67b51"/>
+    </linearGradient>
+    <linearGradient id="jarRim" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0" stop-color="#f2e5d0"/>
+      <stop offset="0.5" stop-color="#d8bb93"/>
+      <stop offset="1" stop-color="#aa7e54"/>
+    </linearGradient>
+    <radialGradient id="cream" cx="38%" cy="26%" r="80%">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset="0.45" stop-color="#fbf2e3"/>
+      <stop offset="0.8" stop-color="#ecd9be"/>
+      <stop offset="1" stop-color="#d7bc97"/>
+    </radialGradient>
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="11"/></filter>
+    <filter id="blurMed" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="blurLittle" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <filter id="drop" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="1.5" dy="3.5" stdDeviation="2.6" flood-color="#6f4927" flood-opacity="0.32"/>
+    </filter>
+    <filter id="creamShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#7c5737" flood-opacity="0.32"/>
+    </filter>
+
+    <g id="sprig">
+      <path d="M0 0 C 7 -52 19 -112 43 -186" fill="none" stroke="#a97841" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>
+      <path d="M42 -184 C 36 -208 27 -222 15 -232" fill="none" stroke="#bd8c50" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M34 -156 C 22 -177 8 -187 -8 -191" fill="none" stroke="#bd8c50" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+      <path d="M24 -118 C 38 -132 54 -137 66 -138" fill="none" stroke="#bd8c50" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+      <g filter="url(#drop)">
+        <g transform="translate(42 -178) rotate(34)"><path d="M0 0 C -9 -10 -13 -29 0 -48 C 13 -30 10 -10 0 0 Z" fill="url(#oat)"/><path d="M0 -3 C -2 -15 -2 -27 0 -41" fill="none" stroke="#754a22" stroke-width="0.9" opacity="0.5"/></g>
+        <g transform="translate(37 -157) rotate(-27)"><path d="M0 0 C -9 -10 -13 -28 0 -46 C 13 -28 10 -10 0 0 Z" fill="url(#oatLite)"/><path d="M0 -3 C 2 -15 1 -26 0 -39" fill="none" stroke="#754a22" stroke-width="0.8" opacity="0.4"/></g>
+        <g transform="translate(33 -137) rotate(38)"><path d="M0 0 C -9 -10 -12 -27 0 -45 C 12 -27 9 -10 0 0 Z" fill="url(#oat)"/></g>
+        <g transform="translate(29 -117) rotate(-33)"><path d="M0 0 C -9 -10 -12 -27 0 -45 C 12 -27 9 -10 0 0 Z" fill="url(#oatLite)"/></g>
+        <g transform="translate(24 -97) rotate(43)"><path d="M0 0 C -8 -9 -12 -25 0 -43 C 12 -25 8 -9 0 0 Z" fill="url(#oat)"/></g>
+        <g transform="translate(20 -78) rotate(-37)"><path d="M0 0 C -8 -9 -11 -24 0 -42 C 11 -24 8 -9 0 0 Z" fill="url(#oatLite)"/></g>
+        <g transform="translate(16 -57) rotate(46)"><path d="M0 0 C -7 -8 -10 -23 0 -39 C 10 -23 7 -8 0 0 Z" fill="url(#oat)"/></g>
+        <g transform="translate(12 -40) rotate(-42)"><path d="M0 0 C -7 -8 -9 -21 0 -36 C 9 -21 7 -8 0 0 Z" fill="url(#oatLite)"/></g>
+      </g>
+      <path d="M19 -104 C 40 -112 58 -108 70 -96 C 52 -94 36 -95 19 -104 Z" fill="url(#oat)" opacity="0.88"/>
+      <path d="M9 -56 C -12 -62 -28 -58 -40 -48 C -24 -45 -8 -47 9 -56 Z" fill="url(#oatLite)" opacity="0.82"/>
+      <path d="M31 -138 C 47 -150 65 -151 80 -144 C 63 -137 46 -134 31 -138 Z" fill="url(#oatLite)" opacity="0.8"/>
+    </g>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#base)"/>
+  <rect width="1440" height="900" fill="url(#light)"/>
+
+  <!-- sweeping satin backdrop (widened) -->
+  <g transform="scale(3.35 1)">
+  <!-- sweeping satin backdrop -->
+  <g fill="none" stroke-linecap="round" filter="url(#blurSoft)">
+    <path d="M-80 236 C 80 196 190 98 500 -40" stroke="url(#silkA)" stroke-width="150" opacity="0.9"/>
+    <path d="M-70 320 C 110 262 252 150 500 32" stroke="url(#silkB)" stroke-width="72" opacity="0.72"/>
+    <path d="M-60 520 C 120 470 270 360 500 230" stroke="url(#silkA)" stroke-width="104" opacity="0.42"/>
+    <path d="M-70 896 C 70 760 156 660 250 504 C 306 414 362 330 500 264" stroke="url(#silkB)" stroke-width="130" opacity="0.62"/>
+  </g>
+  <g fill="none" stroke-linecap="round" filter="url(#blurMed)">
+    <path d="M-44 252 C 108 212 208 122 486 -10" stroke="#fff8ed" stroke-width="16" opacity="0.8"/>
+    <path d="M-40 262 C 110 222 214 132 490 -2" stroke="#9f6e42" stroke-width="2.4" opacity="0.35"/>
+    <path d="M-50 512 C 118 464 262 356 490 232" stroke="#fff3e1" stroke-width="8" opacity="0.45"/>
+    <path d="M-42 882 C 92 764 184 650 270 514 C 322 430 376 352 496 284" stroke="#fff6e7" stroke-width="11" opacity="0.5"/>
+  </g>
+
+  </g>
+
+  <!-- top-right tiny sprig -->
+  <use href="#sprig" transform="translate(1350 186) rotate(-36) scale(0.82)" opacity="0.9"/>
+  <use href="#sprig" transform="translate(1390 900) rotate(14) scale(1.9)" opacity="0.9"/>
+
+  <!-- soft specular gleams -->
+  <ellipse cx="900" cy="150" rx="320" ry="56" fill="#fff8ed" opacity="0.32" filter="url(#blurSoft)"/>
+  <ellipse cx="340" cy="430" rx="220" ry="70" fill="#fff5e6" opacity="0.28" filter="url(#blurSoft)"/>
+
+  <!-- jar of moisturiser -->
+  <g transform="translate(390 0)">
+    <ellipse cx="152" cy="885" rx="134" ry="21" fill="#6f4a2c" opacity="0.42" filter="url(#blurSoft)"/>
+    <!-- saucer / base -->
+    <ellipse cx="152" cy="866" rx="101" ry="22" fill="#b58c5f"/>
+    <ellipse cx="152" cy="861" rx="99" ry="20" fill="#d3b58e"/>
+    <!-- jar body -->
+    <path d="M56 792 L248 792 L238 852 C 236 870 196 880 152 880 C 108 880 68 870 66 852 Z" fill="url(#jarBody)"/>
+    <path d="M56 792 L87 792 L92 864 C 78 858 68 848 66 838 Z" fill="#fff3df" opacity="0.46" filter="url(#blurLittle)"/>
+    <path d="M213 792 L248 792 L238 852 C 236 864 215 873 186 877 C 206 862 212 832 213 792 Z" fill="#825d3d" opacity="0.34"/>
+    <!-- gold band -->
+    <path d="M68 844 C 104 864 200 864 238 844" fill="none" stroke="#c7a066" stroke-width="2.6" opacity="0.7"/>
+    <path d="M70 849 C 106 869 198 869 236 849" fill="none" stroke="#8f673e" stroke-width="1" opacity="0.32"/>
+    <!-- jar mouth -->
+    <ellipse cx="152" cy="792" rx="96" ry="22" fill="url(#jarRim)"/>
+    <ellipse cx="152" cy="790" rx="82" ry="16.5" fill="#b28a60"/>
+    <ellipse cx="152" cy="786" rx="78" ry="14.5" fill="#e7d2b4"/>
+    <!-- cream dollop -->
+    <g filter="url(#creamShadow)">
+      <path d="M73 790 C 62 766 82 744 106 751 C 99 724 128 710 148 736 C 165 709 199 721 194 750 C 220 741 240 767 227 790 C 208 804 95 803 73 790 Z" fill="url(#cream)"/>
+    </g>
+    <path d="M137 737 C 142 724 161 722 168 738 C 160 731 148 731 143 741 Z" fill="#fffaf1"/>
+    <path d="M106 751 C 121 744 133 749 139 759" fill="none" stroke="#fffdf8" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M167 759 C 176 747 190 747 199 756" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <path d="M100 778 C 122 762 157 760 184 772 C 196 778 205 784 211 790" fill="none" stroke="#e1caa9" stroke-width="3.4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M112 784 C 138 770 172 772 198 786" fill="none" stroke="#fffaf0" stroke-width="2.8" stroke-linecap="round" opacity="0.9"/>
+    <path d="M126 794 C 147 788 169 790 185 797" fill="none" stroke="#cfb18a" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M206 786 C 221 781 230 785 233 791" fill="none" stroke="#e8d2b3" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- golden oat sprigs on the right -->
+  <g transform="translate(520 0)">
+  <!-- golden oat sprigs on the right -->
+  <use href="#sprig" transform="translate(402 890) rotate(1) scale(1.95)" opacity="0.97"/>
+  <use href="#sprig" transform="translate(330 902) rotate(-8) scale(1.82)" opacity="0.97"/>
+  <use href="#sprig" transform="translate(424 892) rotate(13) scale(1.5)" opacity="0.9"/>
+  <use href="#sprig" transform="translate(288 906) rotate(-17) scale(1.32)" opacity="0.88"/>
+
+  </g>
+
+  <!-- foreground shimmer -->
+  <g fill="#fff8ea" opacity="0.8">
+    <circle cx="286" cy="610" r="1.6"/><circle cx="352" cy="490" r="1.2"/><circle cx="64" cy="608" r="1.4"/>
+    <circle cx="760" cy="430" r="1.4"/><circle cx="980" cy="310" r="1.5"/><circle cx="1120" cy="620" r="1.3"/>
+    <circle cx="1238" cy="240" r="1.2"/><circle cx="640" cy="760" r="1.3"/><circle cx="1330" cy="500" r="1.1"/>
+  </g>
+</svg>
