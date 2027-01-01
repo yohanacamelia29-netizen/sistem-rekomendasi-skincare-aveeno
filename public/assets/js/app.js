@@ -138,6 +138,8 @@
     upload: s('<path d="M12 16.2V4.5M7.5 8.6 12 4.2l4.5 4.4"/><path d="M4.6 15.4v2.9A1.7 1.7 0 0 0 6.3 20h11.4a1.7 1.7 0 0 0 1.7-1.7v-2.9"/>'),
     trash: s('<path d="M4 7h16M9.5 7V4.8h5V7M6.4 7l.8 12.3h9.6L17.6 7M10 11v5M14 11v5"/>'),
     edit: s('<path d="M4 20h4.2L19 9.2a2.2 2.2 0 0 0-3.1-3.1L5 16.9V20Z"/><path d="m14.4 7.4 3.1 3.1"/>'),
+    eye: s('<path d="M2.5 12s3.5-6.2 9.5-6.2S21.5 12 21.5 12s-3.5 6.2-9.5 6.2S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.9"/>'),
+    eyeOff: s('<path d="m4 4 16 16"/><path d="M9.9 5.9c.7-.1 1.4-.2 2.1-.2 6 0 9.5 6.2 9.5 6.2a17 17 0 0 1-3.2 3.8M6.1 7.4A16.6 16.6 0 0 0 2.5 12s3.5 6.2 9.5 6.2c1.1 0 2.1-.2 3-.5"/><path d="M9.9 9.9a2.9 2.9 0 0 0 4.1 4.1"/>'),
     logout: s('<path d="M10 4H6.5A1.6 1.6 0 0 0 5 5.6v12.8A1.6 1.6 0 0 0 6.6 20H10"/><path d="m14 8 4 4-4 4M18 12H9"/>'),
     sparkles: s('<path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 14l.7 1.8 1.8.7-1.8.7L5 19l-.7-1.8L2.5 16.5l1.8-.7L5 14Z" fill="currentColor" stroke="none"/>'),
     heart: s('<path d="M12 20.5S3.5 15.4 3.5 9.3A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.5 2.9c0 6.1-8.5 11.2-8.5 11.2Z" stroke-width="1.45"/>'),
@@ -482,7 +484,13 @@
           ${isRegister ? `<div class="notice notice--soft">${ico('info')}<p>${emailHint}</p></div>` : ''}
           <form data-form="auth" data-mode="${isRegister ? 'register' : 'login'}" autocomplete="on" novalidate>
             <div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="you@example.com" maxlength="190" value="${e(rememberedEmail)}"></div>
-            <div class="field"><label for="auth-password">Password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="${isRegister ? 'At least 4 characters' : 'Your password'}" maxlength="72"></div>
+            <div class="field password-field">
+              <label for="auth-password">Password</label>
+              <div class="password-control">
+                <input class="input" id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="${isRegister ? 'At least 4 characters' : 'Your password'}" maxlength="72">
+                <button type="button" class="password-toggle" data-action="toggle-password" aria-label="Show password" aria-pressed="false">${ico('eye')}</button>
+              </div>
+            </div>
             <div class="form-error" data-form-error role="alert"></div>
             <button class="btn btn-olive btn-block" type="submit"><span class="btn-label">${isRegister ? 'Create Account' : 'Log In'}</span>${ico('arrowRight')}</button>
           </form>
@@ -1885,6 +1893,19 @@
 
     switch (action) {
       case 'close-sheet': closeSheet(); break;
+      case 'toggle-password': {
+        const control = target.closest('.password-control');
+        const input = control && control.querySelector('input');
+        if (!input) break;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        target.setAttribute('aria-pressed', show ? 'true' : 'false');
+        const label = show ? 'Hide password' : 'Show password';
+        target.setAttribute('aria-label', translatePhrase(label) ?? label);
+        target.innerHTML = ico(show ? 'eyeOff' : 'eye');
+        try { input.focus({ preventScroll: true }); input.setSelectionRange(input.value.length, input.value.length); } catch (err) { input.focus(); }
+        break;
+      }
       case 'open-auth': {
         const mode = target.dataset.mode || 'login';
         if (target.classList.contains('auth-btn') && !target.dataset.animating) {

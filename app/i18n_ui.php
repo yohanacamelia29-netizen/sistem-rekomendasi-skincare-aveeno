@@ -363,6 +363,8 @@ return [
         'Allergies / ingredients to avoid' => ['id' => 'Alergi / kandungan yang dihindari', 'es' => 'Alergias / ingredientes a evitar', 'fr' => 'Allergies / ingrédients à éviter'],
         'Optional' => ['id' => 'Opsional', 'es' => 'Opcional', 'fr' => 'Facultatif'],
         'Saving your profile refreshes your latest analysis insights, matches and routine using the same photo measurements. No new photo is taken.' => ['id' => 'Menyimpan profil akan memperbarui insight, rekomendasi, dan rutinitas dari analisis terakhir menggunakan pengukuran foto yang sama. Tidak ada foto baru yang diambil.', 'es' => 'Guardar tu perfil actualiza las observaciones, recomendaciones y rutina de tu último análisis con las mismas mediciones de la foto. No se toma una nueva foto.', 'fr' => 'Enregistrer votre profil actualise les observations, recommandations et la routine de votre dernière analyse à partir des mêmes mesures photo. Aucune nouvelle photo n’est prise.'],
+        'Show password' => ['id' => 'Tampilkan kata sandi', 'es' => 'Mostrar contraseña', 'fr' => 'Afficher le mot de passe'],
+        'Hide password' => ['id' => 'Sembunyikan kata sandi', 'es' => 'Ocultar contraseña', 'fr' => 'Masquer le mot de passe'],
         'Save Profile' => ['id' => 'Simpan Profil', 'es' => 'Guardar perfil', 'fr' => 'Enregistrer le profil'],
         'Edit Skin Profile' => ['id' => 'Edit Profil Kulit', 'es' => 'Editar perfil de piel', 'fr' => 'Modifier le profil de peau'],
         'Saving profile…' => ['id' => 'Menyimpan profil…', 'es' => 'Guardando perfil…', 'fr' => 'Enregistrement du profil…'],
