@@ -1318,6 +1318,9 @@
         ? `<button class="text-link" data-action="back-to-picks">${ico('arrowLeft')} Back to my personalized picks</button>`
         : `<div class="catalog-note glass-card"><span class="quick-icon">${ico('sparkles')}</span><div><strong>Want your own matches?</strong><p>Complete a quick skin analysis and we will shortlist only the Aveeno products that fit your skin.</p><button class="link-btn" data-action="start-analysis">Start Skin Analysis ${ico('arrowRight')}</button></div></div>`)
       : `<button class="text-link" data-action="toggle-catalog">See all 15 Aveeno products ${ico('arrowRight')}</button>`;
+    const routineCta = hasRecs
+      ? `<button class="btn btn-olive routine-cta" data-action="view-routine"><span>View Morning &amp; Night Routine</span>${ico('arrowRight')}</button>`
+      : '';
 
     setScreen(`
       <section class="screen screen-recs">
@@ -1335,7 +1338,7 @@
             </div>
             ${!catalog && hasRecs ? `<p class="match-count" hidden>${e(tf('matchCount', { n: state.recommendations.length }))}<button class="link-inline" data-action="toggle-catalog">browse all</button></p>` : ''}
             <div class="product-list">${items.length ? cardHtml : empty}</div>
-            <div class="recs-footer">${footer}</div>
+            <div class="recs-footer">${footer}${routineCta}</div>
             <div class="recs-bottom-space"></div>
           </div>
         </div>
@@ -1979,6 +1982,9 @@
       case 'back-to-picks':
         ui.filter = 'all';
         go('recommendations');
+        break;
+      case 'view-routine':
+        go('routine');
         break;
       case 'view-product': openProductSheet(Number(target.dataset.id)); break;
       case 'view-recommendations':
