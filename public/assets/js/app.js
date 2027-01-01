@@ -1066,7 +1066,6 @@
         <div class="sheet-body">
           <p class="eyebrow">ONE QUICK CHECK-IN</p>
           <h2 class="sheet-title">Tell us about your skin</h2>
-          <p class="sheet-sub">Skin type and sensitivity cannot be confirmed from a photo alone. These answers are combined with your photo analysis.</p>
           <form data-form="analysis-confirm" novalidate>
             <div class="field">
               <label>Your skin type</label>

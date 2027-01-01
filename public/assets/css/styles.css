@@ -432,6 +432,7 @@ textarea.input { height: auto; min-height: 70px; padding: 12px 14px; resize: ver
 .confirm-actions .btn { height: 50px; padding: 0 12px; font-size: 13.5px; }
 .confirm-sheet .sheet-body { padding-bottom: 22px; }
 .confirm-sheet .field { margin-bottom: 11px; }
+.confirm-sheet .sheet-title { margin-bottom: 15px; }
 .confirm-sheet .sheet-sub { margin-bottom: 13px; }
 
 /* --------------------------------------------------------------------------
